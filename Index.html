@@ -12,10 +12,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    /* =========================================================================
-       ESCALA TONAL PROGRESSIVA:
-       t0 (#000000) -> t1 (#1a1c20) -> t2 (#b8bcc2) -> t3 (#ffffff)
-       ========================================================================= */
     :root {
       --font-display: 'Fraunces', Georgia, serif;
       --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -79,6 +75,7 @@
     }
 
     html {
+      scroll-behavior: auto;
       scroll-padding-top: 96px;
       -webkit-text-size-adjust: 100%;
     }
@@ -201,7 +198,6 @@
       color: var(--accent);
     }
 
-    /* Botões seletivos por perfil / segmento */
     .profile-card-btn {
       display: flex;
       flex-direction: column;
@@ -251,16 +247,6 @@
       color: var(--accent-ink);
     }
 
-    .panel-fade {
-      transition: opacity 180ms ease, transform 180ms ease;
-    }
-
-    .panel-fade.is-updating {
-      opacity: 0.35;
-      transform: translateY(4px);
-    }
-
-    /* Expansão inline no mobile (<1024px) logo abaixo do cartão tocado */
     .mobile-profile-drawer {
       display: none;
       margin-top: 12px;
@@ -280,17 +266,10 @@
         display: none !important;
       }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition: none !important;
-      }
-    }
   </style>
 </head>
 
 <body>
-  <!-- Cabeçalho -->
   <header class="t0 border-b border-[var(--line)] sticky top-0 z-40" data-tone>
     <div class="wrap flex flex-wrap items-center justify-between gap-4 py-4">
       <a href="#topo" data-anchor-scroll="#topo" class="flex items-center gap-3 no-underline">
@@ -321,7 +300,6 @@
   </header>
 
   <main id="topo">
-    <!-- 1. HERO: FRENTE DE CAIXA DE FIM DE ANO (PRETO PURO t0) -->
     <section class="t0 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
       <div class="wrap">
         <p class="eyebrow">PORTO VELHO, ARIQUEMES &amp; RONDÔNIA • SITES COM CTA NO WHATSAPP</p>
@@ -345,7 +323,6 @@
       </div>
     </section>
 
-    <!-- 2. AS DUAS OFERTAS DIRETAS: AUTÔNOMO R$ 197 E EMPRESA R$ 297 (CARVÃO t1) -->
     <section id="ofertas" class="t1 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
       <div class="wrap">
         <p class="eyebrow">VALORES DEFINIDOS • ENTREGA DIRETA DE SITE</p>
@@ -357,7 +334,6 @@
         </p>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Oferta Autônomo: R$ 197 -->
           <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-8 sm:p-10 flex flex-col justify-between">
             <div>
               <div class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
@@ -391,7 +367,6 @@
             </a>
           </article>
 
-          <!-- Oferta Empresa: R$ 297 -->
           <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-8 sm:p-10 flex flex-col justify-between">
             <div>
               <div class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
@@ -428,7 +403,6 @@
       </div>
     </section>
 
-    <!-- 3. TRÁFEGO PAGO, REFERÊNCIA VISUAL ("FIRULA") & RADAR DE MESAS MAIORES (CARVÃO t1) -->
     <section id="estilo-e-trafego" class="t1 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
       <div class="wrap">
         <p class="eyebrow">COMO EXECUTAMOS • TRÁFEGO, ESTILO SOB PEDIDO &amp; CONEXÃO</p>
@@ -473,7 +447,6 @@
       </div>
     </section>
 
-    <!-- 4. SELETOR POR PERFIL / SETOR COM EXPANSÃO INLINE NO MOBILE E SCROLL ATIVO (ARDÓSIA QUENTE t2) -->
     <section id="perfis" class="t2 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
       <div class="wrap">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -484,11 +457,10 @@
             </h2>
           </div>
           <p class="text-base text-[var(--muted)] max-w-md">
-            Ao tocar no cartão, a tela rola suavemente até o painel de reforço e o botão de WhatsApp <strong class="text-[var(--ink)]">(69) 98108-7781</strong> — ou use o botão de agendamento para ir direto ao botão do WhatsApp.
+            Ao tocar no cartão, a tela rola até o painel de reforço e o botão de WhatsApp <strong class="text-[var(--ink)]">(69) 98108-7781</strong> — ou use o botão de agendamento para ir direto ao botão do WhatsApp.
           </p>
         </div>
 
-        <!-- 6 Cartões Selecionáveis -->
         <div role="tablist" aria-label="Perfis e segmentos para site" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
           <div class="flex flex-col">
             <button
@@ -623,12 +595,12 @@
           </div>
         </div>
 
-        <!-- Painel Desktop -->
         <div
           id="painel-perfil-ativo"
           role="tabpanel"
           aria-labelledby="tab-prof-01"
-          class="panel-fade block rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-10"
+          tabindex="-1"
+          class="block rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-10"
         >
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div class="lg:col-span-5 lg:border-r lg:border-[var(--line)] lg:pr-8">
@@ -673,7 +645,7 @@
                 </p>
               </div>
 
-              <div id="bloco-agendamento-cta" class="md:col-span-2 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[var(--line)]">
+              <div id="bloco-agendamento-cta" tabindex="-1" class="md:col-span-2 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[var(--line)]">
                 <div>
                   <span class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)] block">
                     WHATSAPP DIRETO • (69) 98108-7781
@@ -701,7 +673,6 @@
       </div>
     </section>
 
-    <!-- 5. FECHAMENTO & TELEMETRIA PRONTA PARA VERCEL (BRANCO PURO t3) -->
     <section id="fechamento" class="t3 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
       <div class="wrap">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -748,7 +719,6 @@
     </section>
   </main>
 
-  <!-- Rodapé (BRANCO PURO t3) -->
   <footer class="t3 py-8" data-tone>
     <div class="wrap flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-[var(--muted)]">
       <div>
@@ -952,44 +922,37 @@
         return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(mainText + '\n\n' + metaText);
       }
 
-      function findScrollableParent(el) {
-        var parent = el ? el.parentElement : null;
-        while (parent && parent !== document.body && parent !== document.documentElement) {
-          var style = window.getComputedStyle ? window.getComputedStyle(parent) : null;
-          var oy = style ? style.overflowY : '';
-          if ((oy === 'auto' || oy === 'scroll' || oy === 'overlay') && parent.scrollHeight > parent.clientHeight) {
-            return parent;
-          }
-          parent = parent.parentElement;
-        }
-        return null;
-      }
-
       function forceScrollToElement(targetEl) {
         if (!targetEl) return;
-
-        try {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } catch (e) {
-          try {
-            targetEl.scrollIntoView(true);
-          } catch (e2) {}
-        }
 
         var headerEl = document.querySelector('header');
         var headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 84;
         var rect = targetEl.getBoundingClientRect();
-        var currentY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
-        var desiredWindowY = Math.max(0, currentY + rect.top - headerHeight - 16);
+        var scroller = document.scrollingElement || document.documentElement || document.body;
+        var currentY = window.scrollY || window.pageYOffset || (scroller ? scroller.scrollTop : 0) || 0;
+        var targetY = Math.max(0, currentY + rect.top - headerHeight - 16);
 
-        window.scrollTo(0, desiredWindowY);
-
-        var scrollContainer = findScrollableParent(targetEl);
-        if (scrollContainer) {
-          var cRect = scrollContainer.getBoundingClientRect();
-          var relTop = rect.top - cRect.top + scrollContainer.scrollTop - headerHeight - 12;
-          scrollContainer.scrollTop = Math.max(0, relTop);
+        window.scrollTo(0, targetY);
+        if (scroller) {
+          scroller.scrollTop = targetY;
         }
+        if (document.body) {
+          document.body.scrollTop = targetY;
+        }
+
+        try {
+          targetEl.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+        } catch (e) {}
+
+        try {
+          targetEl.focus({ preventScroll: true });
+        } catch (e) {}
+
+        try {
+          if (window.parent && window.parent !== window && typeof window.parent.scrollTo === 'function') {
+            window.parent.scrollTo(0, targetY);
+          }
+        } catch (e) {}
       }
 
       function renderMobileDrawer(profileKey) {
@@ -1114,10 +1077,7 @@
         if (elHow) elHow.textContent = prof.how;
         if (elRoute) elRoute.textContent = prof.route;
         if (elBtnLabel) elBtnLabel.textContent = prof.ctaText;
-        if (desktopPanel) {
-          desktopPanel.setAttribute('aria-labelledby', prof.tabId);
-          desktopPanel.classList.remove('is-updating');
-        }
+        if (desktopPanel) desktopPanel.setAttribute('aria-labelledby', prof.tabId);
 
         refreshTelemetryAndLinks();
 
