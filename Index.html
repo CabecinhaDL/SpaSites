@@ -80,7 +80,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 92px;
+      scroll-padding-top: 96px;
       -webkit-text-size-adjust: 100%;
     }
 
@@ -89,7 +89,7 @@
     #bloco-agendamento-cta,
     .mobile-profile-drawer,
     [data-mobile-wa-cta] {
-      scroll-margin-top: 110px;
+      scroll-margin-top: 108px;
     }
 
     *, *::before, *::after {
@@ -633,7 +633,7 @@
           id="painel-perfil-ativo"
           role="tabpanel"
           aria-labelledby="tab-prof-01"
-          class="panel-fade hidden lg:block rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-10"
+          class="panel-fade block rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-10"
         >
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div class="lg:col-span-5 lg:border-r lg:border-[var(--line)] lg:pr-8">
@@ -959,15 +959,33 @@
 
       function smoothScrollToElement(targetEl) {
         if (!targetEl) return;
+        var headerEl = document.querySelector('header');
+        var headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 84;
+        var rect = targetEl.getBoundingClientRect();
+        var absoluteTop = rect.top + window.pageYOffset - headerHeight - 16;
+        var finalY = Math.max(0, absoluteTop);
         var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
         try {
-          targetEl.scrollIntoView({
-            behavior: prefersReduced ? 'auto' : 'smooth',
-            block: 'start'
+          window.scrollTo({
+            top: finalY,
+            behavior: prefersReduced ? 'auto' : 'smooth'
           });
         } catch (e) {
-          targetEl.scrollIntoView(true);
+          window.scrollTo(0, finalY);
         }
+
+        window.setTimeout(function () {
+          var checkRect = targetEl.getBoundingClientRect();
+          if (checkRect.top < 0 || checkRect.top > window.innerHeight - 60) {
+            try {
+              targetEl.scrollIntoView({
+                behavior: prefersReduced ? 'auto' : 'smooth',
+                block: 'nearest'
+              });
+            } catch (err) {}
+          }
+        }, 120);
       }
 
       function renderMobileDrawer(profileKey) {
@@ -1039,7 +1057,8 @@
       var elBtnLabel = document.getElementById('btn-perfil-whatsapp-label');
 
       function scrollToTargetMode(profileKey, mode) {
-        if (window.innerWidth < 1024) {
+        var isMobile = window.innerWidth < 1024;
+        if (isMobile) {
           var activeDrawer = document.querySelector('[data-mobile-drawer="' + profileKey + '"]');
           if (mode === 'whatsapp' && activeDrawer) {
             var mobileCta = activeDrawer.querySelector('[data-mobile-wa-cta]');
@@ -1083,43 +1102,37 @@
           }
         });
 
-        var applyPanel = function () {
-          if (elCode) elCode.textContent = prof.code;
-          if (elTitle) elTitle.textContent = prof.title;
-          if (elSummary) elSummary.textContent = prof.summary;
-          if (elReinforcement) elReinforcement.textContent = prof.reinforcement;
-          if (elWhy) elWhy.textContent = prof.why;
-          if (elHow) elHow.textContent = prof.how;
-          if (elRoute) elRoute.textContent = prof.route;
-          if (elBtnLabel) elBtnLabel.textContent = prof.ctaText;
-          if (desktopPanel) desktopPanel.setAttribute('aria-labelledby', prof.tabId);
-          refreshTelemetryAndLinks();
-
-          if (shouldScroll) {
-            scrollToTargetMode(profileKey, mode);
-          }
-        };
-
+        if (elCode) elCode.textContent = prof.code;
+        if (elTitle) elTitle.textContent = prof.title;
+        if (elSummary) elSummary.textContent = prof.summary;
+        if (elReinforcement) elReinforcement.textContent = prof.reinforcement;
+        if (elWhy) elWhy.textContent = prof.why;
+        if (elHow) elHow.textContent = prof.how;
+        if (elRoute) elRoute.textContent = prof.route;
+        if (elBtnLabel) elBtnLabel.textContent = prof.ctaText;
         if (desktopPanel) {
-          desktopPanel.classList.add('is-updating');
-          window.setTimeout(function () {
-            applyPanel();
-            desktopPanel.classList.remove('is-updating');
-          }, 80);
-        } else {
-          applyPanel();
+          desktopPanel.setAttribute('aria-labelledby', prof.tabId);
+          desktopPanel.classList.remove('is-updating');
+        }
+
+        refreshTelemetryAndLinks();
+
+        if (shouldScroll) {
+          scrollToTargetMode(profileKey, mode);
         }
       }
 
       profileButtons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
           var key = btn.getAttribute('data-profile-key');
           selectProfile(key, true, 'panel');
         });
       });
 
       scheduleJumpButtons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
           var key = btn.getAttribute('data-agendar-scroll');
           selectProfile(key, true, 'whatsapp');
         });
