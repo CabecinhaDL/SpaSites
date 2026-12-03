@@ -83,7 +83,7 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -252,7 +252,7 @@
       html {
         scroll-behavior: auto;
       }
-      * {
+      *, *::before, *::after {
         transition: none !important;
       }
     }
@@ -263,7 +263,7 @@
   <!-- Cabeçalho -->
   <header class="t0 border-b border-[var(--line)] sticky top-0 z-40" data-tone>
     <div class="wrap flex flex-wrap items-center justify-between gap-4 py-4">
-      <a href="#topo" class="flex items-center gap-3 no-underline">
+      <a href="#topo" data-anchor-scroll="#topo" class="flex items-center gap-3 no-underline">
         <span class="inline-block h-2.5 w-2.5 rounded-sm bg-[var(--accent)]" aria-hidden="true"></span>
         <span class="text-base font-bold tracking-[0.22em] uppercase">WEB // RO</span>
         <span class="hidden sm:inline-block text-xs font-medium tracking-widest text-[var(--muted)] border-l border-[var(--line)] pl-3">
@@ -272,10 +272,10 @@
       </a>
 
       <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-[0.16em]">
-        <a href="#ofertas" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">R$ 197 vs. R$ 297</a>
-        <a href="#estilo-e-trafego" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">Tráfego &amp; Estilo</a>
-        <a href="#perfis" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">Escolha por Perfil</a>
-        <a href="#fechamento" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">WhatsApp Direto</a>
+        <a href="#ofertas" data-anchor-scroll="#ofertas" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">R$ 197 vs. R$ 297</a>
+        <a href="#estilo-e-trafego" data-anchor-scroll="#estilo-e-trafego" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">Tráfego &amp; Estilo</a>
+        <a href="#perfis" data-anchor-scroll="#perfis" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">Escolha por Perfil</a>
+        <a href="#fechamento" data-anchor-scroll="#fechamento" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">WhatsApp Direto</a>
       </nav>
 
       <a
@@ -304,11 +304,11 @@
         </p>
 
         <div class="flex flex-wrap items-center gap-4">
-          <a href="#ofertas" class="btn-exec">
+          <a href="#ofertas" data-anchor-scroll="#ofertas" class="btn-exec">
             <span>Ver R$ 197 e R$ 297</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
-          <a href="#perfis" class="btn-exec-ghost">
+          <a href="#perfis" data-anchor-scroll="#perfis" class="btn-exec-ghost">
             <span>Selecionar Meu Perfil</span>
           </a>
         </div>
@@ -443,7 +443,7 @@
       </div>
     </section>
 
-    <!-- 4. SELETOR POR PERFIL / SETOR COM EXPANSÃO INLINE NO MOBILE (ARDÓSIA QUENTE t2) -->
+    <!-- 4. SELETOR POR PERFIL / SETOR COM EXPANSÃO INLINE NO MOBILE E SCROLL ATIVO (ARDÓSIA QUENTE t2) -->
     <section id="perfis" class="t2 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
       <div class="wrap">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -454,7 +454,7 @@
             </h2>
           </div>
           <p class="text-base text-[var(--muted)] max-w-md">
-            No mobile, ao tocar no cartão, o texto de reforço e o botão de WhatsApp <strong class="text-[var(--ink)]">(69) 98108-7781</strong> abrem logo abaixo do item escolhido — sem você perder o foco na tela.
+            Ao tocar no cartão, a tela rola suavemente até o painel de reforço e o botão de WhatsApp <strong class="text-[var(--ink)]">(69) 98108-7781</strong> — abrindo logo abaixo do item no mobile e no painel completo no desktop.
           </p>
         </div>
 
@@ -637,7 +637,7 @@
                   rel="noopener noreferrer"
                   class="btn-exec shrink-0"
                 >
-                  <span id="btn-perfil-whatsapp-label">Chamar no WhatsApp • Autônomo (R$ 197)</span>
+                  <span id="btn-perfil-whatsapp-label">WhatsApp • Autônomo (R$ 197)</span>
                   <span aria-hidden="true">&rarr;</span>
                 </a>
               </div>
@@ -898,6 +898,20 @@
         return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(mainText + '\n\n' + metaText);
       }
 
+      function smoothScrollToElement(targetEl, extraGap) {
+        if (!targetEl) return;
+        var headerEl = document.querySelector('header');
+        var headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 76;
+        var gap = typeof extraGap === 'number' ? extraGap : 18;
+        var topTarget = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - gap;
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        window.scrollTo({
+          top: Math.max(0, topTarget),
+          behavior: prefersReduced ? 'auto' : 'smooth'
+        });
+      }
+
       function renderMobileDrawer(profileKey) {
         var drawer = document.querySelector('[data-mobile-drawer="' + profileKey + '"]');
         var prof = PROFILES[profileKey];
@@ -964,7 +978,18 @@
       var elRoute = document.getElementById('prof-route');
       var elBtnLabel = document.getElementById('btn-perfil-whatsapp-label');
 
-      function selectProfile(profileKey, shouldScrollMobile) {
+      function scrollToSelectedProfile(profileKey) {
+        if (window.innerWidth < 1024) {
+          var activeDrawer = document.querySelector('[data-mobile-drawer="' + profileKey + '"]');
+          if (activeDrawer) {
+            smoothScrollToElement(activeDrawer, 16);
+          }
+        } else if (desktopPanel) {
+          smoothScrollToElement(desktopPanel, 20);
+        }
+      }
+
+      function selectProfile(profileKey, shouldScroll) {
         var prof = PROFILES[profileKey];
         if (!prof) return;
         activeProfileKey = profileKey;
@@ -998,11 +1023,8 @@
           if (desktopPanel) desktopPanel.setAttribute('aria-labelledby', prof.tabId);
           refreshTelemetryAndLinks();
 
-          if (shouldScrollMobile && window.innerWidth < 1024) {
-            var activeDrawer = document.querySelector('[data-mobile-drawer="' + profileKey + '"]');
-            if (activeDrawer) {
-              activeDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
+          if (shouldScroll) {
+            scrollToSelectedProfile(profileKey);
           }
         };
 
@@ -1021,6 +1043,19 @@
         btn.addEventListener('click', function () {
           var key = btn.getAttribute('data-profile-key');
           selectProfile(key, true);
+        });
+      });
+
+      document.querySelectorAll('[data-anchor-scroll]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var selector = link.getAttribute('data-anchor-scroll');
+          if (selector && selector.charAt(0) === '#') {
+            var target = document.querySelector(selector);
+            if (target) {
+              e.preventDefault();
+              smoothScrollToElement(target, 16);
+            }
+          }
         });
       });
 
