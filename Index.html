@@ -80,7 +80,14 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 92px;
       -webkit-text-size-adjust: 100%;
+    }
+
+    section[id],
+    #painel-perfil-ativo,
+    .mobile-profile-drawer {
+      scroll-margin-top: 92px;
     }
 
     *, *::before, *::after {
@@ -619,7 +626,7 @@
                 </p>
               </div>
 
-              <div class="md:col-span-2 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[var(--line)]">
+              <div id="bloco-agendamento-cta" class="md:col-span-2 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[var(--line)] scroll-mt-24">
                 <div>
                   <span class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)] block">
                     WHATSAPP DIRETO • (69) 98108-7781
@@ -898,18 +905,17 @@
         return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(mainText + '\n\n' + metaText);
       }
 
-      function smoothScrollToElement(targetEl, extraGap) {
+      function smoothScrollToElement(targetEl) {
         if (!targetEl) return;
-        var headerEl = document.querySelector('header');
-        var headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 76;
-        var gap = typeof extraGap === 'number' ? extraGap : 18;
-        var topTarget = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - gap;
         var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        window.scrollTo({
-          top: Math.max(0, topTarget),
-          behavior: prefersReduced ? 'auto' : 'smooth'
-        });
+        try {
+          targetEl.scrollIntoView({
+            behavior: prefersReduced ? 'auto' : 'smooth',
+            block: 'start'
+          });
+        } catch (e) {
+          targetEl.scrollIntoView(true);
+        }
       }
 
       function renderMobileDrawer(profileKey) {
@@ -969,6 +975,7 @@
 
       var profileButtons = document.querySelectorAll('[data-profile-key]');
       var desktopPanel = document.getElementById('painel-perfil-ativo');
+      var agendamentoCta = document.getElementById('bloco-agendamento-cta');
       var elCode = document.getElementById('prof-code');
       var elTitle = document.getElementById('prof-title');
       var elSummary = document.getElementById('prof-summary');
@@ -982,10 +989,10 @@
         if (window.innerWidth < 1024) {
           var activeDrawer = document.querySelector('[data-mobile-drawer="' + profileKey + '"]');
           if (activeDrawer) {
-            smoothScrollToElement(activeDrawer, 16);
+            smoothScrollToElement(activeDrawer);
           }
         } else if (desktopPanel) {
-          smoothScrollToElement(desktopPanel, 20);
+          smoothScrollToElement(desktopPanel);
         }
       }
 
@@ -1033,7 +1040,7 @@
           window.setTimeout(function () {
             applyPanel();
             desktopPanel.classList.remove('is-updating');
-          }, 120);
+          }, 80);
         } else {
           applyPanel();
         }
@@ -1046,14 +1053,14 @@
         });
       });
 
-      document.querySelectorAll('[data-anchor-scroll]').forEach(function (link) {
+      document.querySelectorAll('[data-anchor-scroll], [data-scroll-target]').forEach(function (link) {
         link.addEventListener('click', function (e) {
-          var selector = link.getAttribute('data-anchor-scroll');
+          var selector = link.getAttribute('data-anchor-scroll') || link.getAttribute('data-scroll-target');
           if (selector && selector.charAt(0) === '#') {
             var target = document.querySelector(selector);
             if (target) {
               e.preventDefault();
-              smoothScrollToElement(target, 16);
+              smoothScrollToElement(target);
             }
           }
         });
@@ -1066,6 +1073,7 @@
         });
       });
 
+      var toneRaf = null;
       function updateScrollTones() {
         var sections = [].slice.call(document.querySelectorAll('[data-tone]'));
         var totalHeight = Math.max(document.documentElement.scrollHeight, 1);
@@ -1081,15 +1089,24 @@
           if (index === 3) tone = 2;
           if (index >= 4) tone = 3;
 
-          var cleanClass = el.className.replace(/\bt[0-3]\b/g, '').replace(/\s+/g, ' ').trim();
-          el.className = cleanClass + ' t' + tone;
+          var nextToneClass = 't' + tone;
+          if (!el.classList.contains(nextToneClass)) {
+            el.classList.remove('t0', 't1', 't2', 't3');
+            el.classList.add(nextToneClass);
+          }
         });
       }
 
       updateScrollTones();
-      window.addEventListener('load', updateScrollTones);
-      window.addEventListener('resize', updateScrollTones);
-      window.addEventListener('scroll', updateScrollTones, { passive: true });
+      window.addEventListener('load', updateScrollTones, { passive: true });
+      window.addEventListener('resize', updateScrollTones, { passive: true });
+      window.addEventListener('scroll', function () {
+        if (toneRaf) return;
+        toneRaf = window.requestAnimationFrame(function () {
+          updateScrollTones();
+          toneRaf = null;
+        });
+      }, { passive: true });
 
       selectProfile('autonomo', false);
       refreshTelemetryAndLinks();
