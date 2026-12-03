@@ -922,23 +922,19 @@
         return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(mainText + '\n\n' + metaText);
       }
 
-      function forceScrollToElement(targetEl) {
+      function scrollImmediatelyToElement(targetEl) {
         if (!targetEl) return;
 
         var headerEl = document.querySelector('header');
         var headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 84;
-        var rect = targetEl.getBoundingClientRect();
         var scroller = document.scrollingElement || document.documentElement || document.body;
         var currentY = window.scrollY || window.pageYOffset || (scroller ? scroller.scrollTop : 0) || 0;
+        var rect = targetEl.getBoundingClientRect();
         var targetY = Math.max(0, currentY + rect.top - headerHeight - 16);
 
-        window.scrollTo(0, targetY);
-        if (scroller) {
-          scroller.scrollTop = targetY;
-        }
-        if (document.body) {
-          document.body.scrollTop = targetY;
-        }
+        window.scrollTo({ top: targetY, behavior: 'auto' });
+        if (scroller) scroller.scrollTop = targetY;
+        if (document.body) document.body.scrollTop = targetY;
 
         try {
           targetEl.scrollIntoView({ behavior: 'auto', block: 'nearest' });
@@ -950,7 +946,7 @@
 
         try {
           if (window.parent && window.parent !== window && typeof window.parent.scrollTo === 'function') {
-            window.parent.scrollTo(0, targetY);
+            window.parent.scrollTo({ top: targetY, behavior: 'auto' });
           }
         } catch (e) {}
       }
@@ -1023,25 +1019,25 @@
       var elRoute = document.getElementById('prof-route');
       var elBtnLabel = document.getElementById('btn-perfil-whatsapp-label');
 
-      function scrollToTargetMode(profileKey, mode) {
+      function scrollToSelectedMode(profileKey, mode) {
         var isMobile = window.innerWidth < 1024;
         if (isMobile) {
           var activeDrawer = document.querySelector('[data-mobile-drawer="' + profileKey + '"]');
           if (mode === 'whatsapp' && activeDrawer) {
             var mobileCta = activeDrawer.querySelector('[data-mobile-wa-cta]');
             if (mobileCta) {
-              forceScrollToElement(mobileCta);
+              scrollImmediatelyToElement(mobileCta);
               return;
             }
           }
           if (activeDrawer) {
-            forceScrollToElement(activeDrawer);
+            scrollImmediatelyToElement(activeDrawer);
           }
         } else {
           if (mode === 'whatsapp' && agendamentoCta) {
-            forceScrollToElement(agendamentoCta);
+            scrollImmediatelyToElement(agendamentoCta);
           } else if (desktopPanel) {
-            forceScrollToElement(desktopPanel);
+            scrollImmediatelyToElement(desktopPanel);
           }
         }
       }
@@ -1082,7 +1078,7 @@
         refreshTelemetryAndLinks();
 
         if (shouldScroll) {
-          scrollToTargetMode(profileKey, mode);
+          scrollToSelectedMode(profileKey, mode);
         }
       }
 
@@ -1109,7 +1105,7 @@
             var target = document.querySelector(selector);
             if (target) {
               e.preventDefault();
-              forceScrollToElement(target);
+              scrollImmediatelyToElement(target);
             }
           }
         });
