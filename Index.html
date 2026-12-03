@@ -75,7 +75,7 @@
     }
 
     html {
-      scroll-behavior: auto;
+      scroll-behavior: auto !important;
       scroll-padding-top: 96px;
       -webkit-text-size-adjust: 100%;
     }
@@ -457,7 +457,7 @@
             </h2>
           </div>
           <p class="text-base text-[var(--muted)] max-w-md">
-            Ao tocar no cartão, a tela rola até o painel de reforço e o botão de WhatsApp <strong class="text-[var(--ink)]">(69) 98108-7781</strong> — ou use o botão de agendamento para ir direto ao botão do WhatsApp.
+            Ao tocar no cartão, a tela desce até o card/painel de reforço com as informações e o botão de WhatsApp <strong class="text-[var(--ink)]">(69) 98108-7781</strong> — ou use o botão de agendamento para ir direto ao botão do WhatsApp.
           </p>
         </div>
 
@@ -922,36 +922,42 @@
         return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(mainText + '\n\n' + metaText);
       }
 
-      function scrollDesktopOrMobileTo(targetEl) {
+      function jumpDownToElement(targetEl) {
         if (!targetEl) return;
 
-        var executeScroll = function () {
+        var applyJump = function () {
           var headerEl = document.querySelector('header');
           var headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 84;
           var rect = targetEl.getBoundingClientRect();
-          var currentY =
+          var currentTop =
             window.scrollY ||
             window.pageYOffset ||
             document.documentElement.scrollTop ||
             document.body.scrollTop ||
             0;
 
-          var y = Math.max(0, currentY + rect.top - headerHeight - 16);
+          var desiredTop = Math.max(0, currentTop + rect.top - headerHeight - 16);
 
-          window.scrollTo(0, y);
-          if (document.documentElement) document.documentElement.scrollTop = y;
-          if (document.body) document.body.scrollTop = y;
-          if (document.scrollingElement) document.scrollingElement.scrollTop = y;
+          window.scrollTo(0, desiredTop);
+          document.documentElement.scrollTop = desiredTop;
+          document.body.scrollTop = desiredTop;
+          if (document.scrollingElement) {
+            document.scrollingElement.scrollTop = desiredTop;
+          }
 
           try {
             targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
           } catch (e) {}
         };
 
-        executeScroll();
-        setTimeout(executeScroll, 0);
+        applyJump();
         if (window.requestAnimationFrame) {
-          window.requestAnimationFrame(executeScroll);
+          window.requestAnimationFrame(function () {
+            applyJump();
+            setTimeout(applyJump, 50);
+          });
+        } else {
+          setTimeout(applyJump, 50);
         }
       }
 
@@ -1023,27 +1029,27 @@
       var elRoute = document.getElementById('prof-route');
       var elBtnLabel = document.getElementById('btn-perfil-whatsapp-label');
 
-      function scrollToProfileCardOrCta(profileKey, mode) {
+      function scrollToTargetMode(profileKey, mode) {
         var isMobile = window.innerWidth < 1024;
         if (isMobile) {
           var activeDrawer = document.querySelector('[data-mobile-drawer="' + profileKey + '"]');
           if (mode === 'whatsapp' && activeDrawer) {
             var mobileCta = activeDrawer.querySelector('[data-mobile-wa-cta]');
             if (mobileCta) {
-              scrollDesktopOrMobileTo(mobileCta);
+              jumpDownToElement(mobileCta);
               return;
             }
           }
           if (activeDrawer) {
-            scrollDesktopOrMobileTo(activeDrawer);
+            jumpDownToElement(activeDrawer);
           }
           return;
         }
 
         if (mode === 'whatsapp' && agendamentoCta) {
-          scrollDesktopOrMobileTo(agendamentoCta);
+          jumpDownToElement(agendamentoCta);
         } else if (desktopPanel) {
-          scrollDesktopOrMobileTo(desktopPanel);
+          jumpDownToElement(desktopPanel);
         }
       }
 
@@ -1083,7 +1089,7 @@
         refreshTelemetryAndLinks();
 
         if (shouldScroll) {
-          scrollToProfileCardOrCta(profileKey, mode);
+          scrollToTargetMode(profileKey, mode);
         }
       }
 
@@ -1110,7 +1116,7 @@
             var target = document.querySelector(selector);
             if (target) {
               e.preventDefault();
-              scrollDesktopOrMobileTo(target);
+              jumpDownToElement(target);
             }
           }
         });
