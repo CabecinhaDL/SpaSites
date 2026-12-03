@@ -86,8 +86,10 @@
 
     section[id],
     #painel-perfil-ativo,
-    .mobile-profile-drawer {
-      scroll-margin-top: 92px;
+    #bloco-agendamento-cta,
+    .mobile-profile-drawer,
+    [data-mobile-wa-cta] {
+      scroll-margin-top: 110px;
     }
 
     *, *::before, *::after {
@@ -223,6 +225,32 @@
     .profile-card-btn[aria-selected="true"] {
       border-color: var(--accent);
       box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .schedule-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background-color: transparent;
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .schedule-jump-btn:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
     }
 
     .panel-fade {
@@ -461,7 +489,7 @@
             </h2>
           </div>
           <p class="text-base text-[var(--muted)] max-w-md">
-            Ao tocar no cartão, a tela rola suavemente até o painel de reforço e o botão de WhatsApp <strong class="text-[var(--ink)]">(69) 98108-7781</strong> — abrindo logo abaixo do item no mobile e no painel completo no desktop.
+            Ao tocar no cartão, a tela rola suavemente até o painel de reforço e o botão de WhatsApp <strong class="text-[var(--ink)]">(69) 98108-7781</strong> — ou use o botão de agendamento para ir direto ao botão do WhatsApp.
           </p>
         </div>
 
@@ -482,6 +510,10 @@
               <span class="text-lg font-bold">Autônomo &amp; Executivo</span>
               <span class="text-sm text-[var(--muted)] mt-1">Página individual, autoridade e CTA no WhatsApp</span>
             </button>
+            <button type="button" data-agendar-scroll="autonomo" class="schedule-jump-btn self-start">
+              <span>Agendar / Ir ao WhatsApp</span>
+              <span aria-hidden="true">&darr;</span>
+            </button>
             <div id="mobile-drawer-autonomo" data-mobile-drawer="autonomo" class="mobile-profile-drawer is-open"></div>
           </div>
 
@@ -499,6 +531,10 @@
               <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">PERFIL 02 • R$ 297</span>
               <span class="text-lg font-bold">Empresa Subnichada</span>
               <span class="text-sm text-[var(--muted)] mt-1">Funil por segmento, tráfego pago e WhatsApp</span>
+            </button>
+            <button type="button" data-agendar-scroll="empresa_subnichada" class="schedule-jump-btn self-start">
+              <span>Agendar / Ir ao WhatsApp</span>
+              <span aria-hidden="true">&darr;</span>
             </button>
             <div id="mobile-drawer-empresa_subnichada" data-mobile-drawer="empresa_subnichada" class="mobile-profile-drawer"></div>
           </div>
@@ -518,6 +554,10 @@
               <span class="text-lg font-bold">Referência Visual / Estilo</span>
               <span class="text-sm text-[var(--muted)] mt-1">Mostra o site que você quer e colocamos seus dados</span>
             </button>
+            <button type="button" data-agendar-scroll="referencia_visual" class="schedule-jump-btn self-start">
+              <span>Agendar / Ir ao WhatsApp</span>
+              <span aria-hidden="true">&darr;</span>
+            </button>
             <div id="mobile-drawer-referencia_visual" data-mobile-drawer="referencia_visual" class="mobile-profile-drawer"></div>
           </div>
 
@@ -535,6 +575,10 @@
               <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">PERFIL 04 • R$ 297</span>
               <span class="text-lg font-bold">Clínicas, Odonto &amp; Estética</span>
               <span class="text-sm text-[var(--muted)] mt-1">Subnicho por atendimento e agendamento no WhatsApp</span>
+            </button>
+            <button type="button" data-agendar-scroll="clinicas_saude" class="schedule-jump-btn self-start">
+              <span>Agendar / Ir ao WhatsApp</span>
+              <span aria-hidden="true">&darr;</span>
             </button>
             <div id="mobile-drawer-clinicas_saude" data-mobile-drawer="clinicas_saude" class="mobile-profile-drawer"></div>
           </div>
@@ -554,6 +598,10 @@
               <span class="text-lg font-bold">Imobiliárias, Veículos &amp; Obras</span>
               <span class="text-sm text-[var(--muted)] mt-1">Busca local, linha de oferta e contato direto</span>
             </button>
+            <button type="button" data-agendar-scroll="imoveis_veiculos" class="schedule-jump-btn self-start">
+              <span>Agendar / Ir ao WhatsApp</span>
+              <span aria-hidden="true">&darr;</span>
+            </button>
             <div id="mobile-drawer-imoveis_veiculos" data-mobile-drawer="imoveis_veiculos" class="mobile-profile-drawer"></div>
           </div>
 
@@ -571,6 +619,10 @@
               <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">PERFIL 06 • R$ 297</span>
               <span class="text-lg font-bold">Comércio &amp; Serviços Locais</span>
               <span class="text-sm text-[var(--muted)] mt-1">Casa arrumada para tráfego pago e giro de caixa</span>
+            </button>
+            <button type="button" data-agendar-scroll="comercio_servicos" class="schedule-jump-btn self-start">
+              <span>Agendar / Ir ao WhatsApp</span>
+              <span aria-hidden="true">&darr;</span>
             </button>
             <div id="mobile-drawer-comercio_servicos" data-mobile-drawer="comercio_servicos" class="mobile-profile-drawer"></div>
           </div>
@@ -626,7 +678,7 @@
                 </p>
               </div>
 
-              <div id="bloco-agendamento-cta" class="md:col-span-2 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[var(--line)] scroll-mt-24">
+              <div id="bloco-agendamento-cta" class="md:col-span-2 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[var(--line)]">
                 <div>
                   <span class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)] block">
                     WHATSAPP DIRETO • (69) 98108-7781
@@ -936,7 +988,7 @@
             '<p class="font-mono text-xs text-[var(--accent)]">' + prof.route + '</p>' +
             '<p class="font-mono text-[11px] text-[var(--muted)] break-all">Sessão: ' + sessionRef + ' | Origem: ' + originText + '</p>' +
           '</div>' +
-          '<a href="' + waUrl + '" data-wa-mobile-profile="' + profileKey + '" target="_blank" rel="noopener noreferrer" class="btn-exec w-full">' +
+          '<a href="' + waUrl + '" data-wa-mobile-profile="' + profileKey + '" data-mobile-wa-cta="true" target="_blank" rel="noopener noreferrer" class="btn-exec w-full">' +
             '<span>' + prof.ctaText + '</span>' +
             '<span aria-hidden="true">&rarr;</span>' +
           '</a>';
@@ -974,6 +1026,7 @@
       }
 
       var profileButtons = document.querySelectorAll('[data-profile-key]');
+      var scheduleJumpButtons = document.querySelectorAll('[data-agendar-scroll]');
       var desktopPanel = document.getElementById('painel-perfil-ativo');
       var agendamentoCta = document.getElementById('bloco-agendamento-cta');
       var elCode = document.getElementById('prof-code');
@@ -985,21 +1038,33 @@
       var elRoute = document.getElementById('prof-route');
       var elBtnLabel = document.getElementById('btn-perfil-whatsapp-label');
 
-      function scrollToSelectedProfile(profileKey) {
+      function scrollToTargetMode(profileKey, mode) {
         if (window.innerWidth < 1024) {
           var activeDrawer = document.querySelector('[data-mobile-drawer="' + profileKey + '"]');
+          if (mode === 'whatsapp' && activeDrawer) {
+            var mobileCta = activeDrawer.querySelector('[data-mobile-wa-cta]');
+            if (mobileCta) {
+              smoothScrollToElement(mobileCta);
+              return;
+            }
+          }
           if (activeDrawer) {
             smoothScrollToElement(activeDrawer);
           }
-        } else if (desktopPanel) {
-          smoothScrollToElement(desktopPanel);
+        } else {
+          if (mode === 'whatsapp' && agendamentoCta) {
+            smoothScrollToElement(agendamentoCta);
+          } else if (desktopPanel) {
+            smoothScrollToElement(desktopPanel);
+          }
         }
       }
 
-      function selectProfile(profileKey, shouldScroll) {
+      function selectProfile(profileKey, shouldScroll, scrollMode) {
         var prof = PROFILES[profileKey];
         if (!prof) return;
         activeProfileKey = profileKey;
+        var mode = scrollMode || 'panel';
 
         profileButtons.forEach(function (btn) {
           var key = btn.getAttribute('data-profile-key');
@@ -1031,7 +1096,7 @@
           refreshTelemetryAndLinks();
 
           if (shouldScroll) {
-            scrollToSelectedProfile(profileKey);
+            scrollToTargetMode(profileKey, mode);
           }
         };
 
@@ -1049,7 +1114,14 @@
       profileButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
           var key = btn.getAttribute('data-profile-key');
-          selectProfile(key, true);
+          selectProfile(key, true, 'panel');
+        });
+      });
+
+      scheduleJumpButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-agendar-scroll');
+          selectProfile(key, true, 'whatsapp');
         });
       });
 
@@ -1108,7 +1180,7 @@
         });
       }, { passive: true });
 
-      selectProfile('autonomo', false);
+      selectProfile('autonomo', false, 'panel');
       refreshTelemetryAndLinks();
     })();
   </script>
