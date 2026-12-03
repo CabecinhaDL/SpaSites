@@ -922,57 +922,36 @@
         return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(mainText + '\n\n' + metaText);
       }
 
-      function findScrollableAncestor(el) {
-        var node = el ? el.parentElement : null;
-        while (node && node !== document.body && node !== document.documentElement) {
-          var cs = window.getComputedStyle ? window.getComputedStyle(node) : null;
-          var oy = cs ? cs.overflowY : '';
-          if ((oy === 'auto' || oy === 'scroll') && node.scrollHeight > node.clientHeight + 2) {
-            return node;
-          }
-          node = node.parentElement;
-        }
-        return null;
-      }
-
-      function scrollToCardInfoNow(targetEl) {
+      function scrollDesktopOrMobileTo(targetEl) {
         if (!targetEl) return;
 
-        var runScroll = function () {
+        var executeScroll = function () {
           var headerEl = document.querySelector('header');
           var headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 84;
-          var scroller = document.scrollingElement || document.documentElement || document.body;
-          var currentY = window.scrollY || window.pageYOffset || (scroller ? scroller.scrollTop : 0) || 0;
           var rect = targetEl.getBoundingClientRect();
-          var targetY = Math.max(0, currentY + rect.top - headerHeight - 16);
+          var currentY =
+            window.scrollY ||
+            window.pageYOffset ||
+            document.documentElement.scrollTop ||
+            document.body.scrollTop ||
+            0;
 
-          window.scrollTo(0, targetY);
-          if (scroller) scroller.scrollTop = targetY;
-          if (document.documentElement) document.documentElement.scrollTop = targetY;
-          if (document.body) document.body.scrollTop = targetY;
+          var y = Math.max(0, currentY + rect.top - headerHeight - 16);
 
-          var anc = findScrollableAncestor(targetEl);
-          if (anc) {
-            var aRect = anc.getBoundingClientRect();
-            anc.scrollTop = Math.max(0, anc.scrollTop + (rect.top - aRect.top) - headerHeight - 12);
-          }
-
-          try {
-            targetEl.scrollIntoView({ behavior: 'auto', block: 'nearest' });
-          } catch (e) {}
+          window.scrollTo(0, y);
+          if (document.documentElement) document.documentElement.scrollTop = y;
+          if (document.body) document.body.scrollTop = y;
+          if (document.scrollingElement) document.scrollingElement.scrollTop = y;
 
           try {
-            if (window.parent && window.parent !== window && typeof window.parent.scrollTo === 'function') {
-              window.parent.scrollTo(0, targetY);
-            }
+            targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
           } catch (e) {}
         };
 
-        runScroll();
+        executeScroll();
+        setTimeout(executeScroll, 0);
         if (window.requestAnimationFrame) {
-          window.requestAnimationFrame(function () {
-            runScroll();
-          });
+          window.requestAnimationFrame(executeScroll);
         }
       }
 
@@ -1044,26 +1023,27 @@
       var elRoute = document.getElementById('prof-route');
       var elBtnLabel = document.getElementById('btn-perfil-whatsapp-label');
 
-      function scrollToSelectedMode(profileKey, mode) {
+      function scrollToProfileCardOrCta(profileKey, mode) {
         var isMobile = window.innerWidth < 1024;
         if (isMobile) {
           var activeDrawer = document.querySelector('[data-mobile-drawer="' + profileKey + '"]');
           if (mode === 'whatsapp' && activeDrawer) {
             var mobileCta = activeDrawer.querySelector('[data-mobile-wa-cta]');
             if (mobileCta) {
-              scrollToCardInfoNow(mobileCta);
+              scrollDesktopOrMobileTo(mobileCta);
               return;
             }
           }
           if (activeDrawer) {
-            scrollToCardInfoNow(activeDrawer);
+            scrollDesktopOrMobileTo(activeDrawer);
           }
-        } else {
-          if (mode === 'whatsapp' && agendamentoCta) {
-            scrollToCardInfoNow(agendamentoCta);
-          } else if (desktopPanel) {
-            scrollToCardInfoNow(desktopPanel);
-          }
+          return;
+        }
+
+        if (mode === 'whatsapp' && agendamentoCta) {
+          scrollDesktopOrMobileTo(agendamentoCta);
+        } else if (desktopPanel) {
+          scrollDesktopOrMobileTo(desktopPanel);
         }
       }
 
@@ -1103,7 +1083,7 @@
         refreshTelemetryAndLinks();
 
         if (shouldScroll) {
-          scrollToSelectedMode(profileKey, mode);
+          scrollToProfileCardOrCta(profileKey, mode);
         }
       }
 
@@ -1130,7 +1110,7 @@
             var target = document.querySelector(selector);
             if (target) {
               e.preventDefault();
-              scrollToCardInfoNow(target);
+              scrollDesktopOrMobileTo(target);
             }
           }
         });
