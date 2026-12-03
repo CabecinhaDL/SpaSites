@@ -942,26 +942,24 @@
         return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(mainText + '\n\n' + metaText);
       }
 
-      function rollToCardElement(el) {
+      function jumpToElementNative(el) {
         if (!el) return;
+        try {
+          el.focus({ preventScroll: true });
+        } catch (e) {}
 
-        var doRoll = function () {
-          var headerEl = document.querySelector('header');
-          var headerOffset = (headerEl ? headerEl.offsetHeight : 84) + 16;
-          var rect = el.getBoundingClientRect();
-          var y = Math.max(0, window.pageYOffset + rect.top - headerOffset);
+        try {
+          el.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+        } catch (e) {}
 
-          window.scrollTo({
-            top: y,
-            left: 0,
-            behavior: 'auto'
-          });
-        };
+        var headerEl = document.querySelector('header');
+        var headerOffset = (headerEl ? headerEl.offsetHeight : 84) + 18;
+        var rect = el.getBoundingClientRect();
+        var targetY = Math.max(0, (window.scrollY || window.pageYOffset || 0) + rect.top - headerOffset);
 
-        doRoll();
-        if (window.requestAnimationFrame) {
-          window.requestAnimationFrame(doRoll);
-        }
+        window.scrollTo(0, targetY);
+        document.documentElement.scrollTop = targetY;
+        document.body.scrollTop = targetY;
       }
 
       var gridEl = document.getElementById('profiles-grid');
@@ -1090,12 +1088,12 @@
           if (mode === 'whatsapp' && activeDrawer) {
             var mobileCta = activeDrawer.querySelector('[data-mobile-wa-cta]');
             if (mobileCta) {
-              rollToCardElement(mobileCta);
+              jumpToElementNative(mobileCta);
               return;
             }
           }
           if (activeDrawer) {
-            rollToCardElement(activeDrawer);
+            jumpToElementNative(activeDrawer);
           }
           return;
         }
@@ -1103,19 +1101,19 @@
         if (mode === 'whatsapp') {
           var cardCta = document.getElementById('sector-card-wa-cta');
           if (cardCta) {
-            rollToCardElement(cardCta);
+            jumpToElementNative(cardCta);
             return;
           }
           if (agendamentoCta) {
-            rollToCardElement(agendamentoCta);
+            jumpToElementNative(agendamentoCta);
             return;
           }
         }
 
         if (sectorDetailCard) {
-          rollToCardElement(sectorDetailCard);
+          jumpToElementNative(sectorDetailCard);
         } else if (desktopPanel) {
-          rollToCardElement(desktopPanel);
+          jumpToElementNative(desktopPanel);
         }
       }
 
@@ -1182,7 +1180,7 @@
             var target = document.querySelector(selector);
             if (target) {
               e.preventDefault();
-              rollToCardElement(target);
+              jumpToElementNative(target);
             }
           }
         });
