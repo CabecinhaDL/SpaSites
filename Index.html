@@ -79,7 +79,6 @@
     }
 
     html {
-      scroll-behavior: smooth;
       scroll-padding-top: 96px;
       -webkit-text-size-adjust: 100%;
     }
@@ -103,7 +102,6 @@
       line-height: 1.72;
       background-color: #000000;
       color: #f5f6f8;
-      overflow-x: hidden;
       padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
       -webkit-font-smoothing: antialiased;
     }
@@ -284,9 +282,6 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
       *, *::before, *::after {
         transition: none !important;
       }
@@ -957,35 +952,44 @@
         return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(mainText + '\n\n' + metaText);
       }
 
-      function smoothScrollToElement(targetEl) {
+      function findScrollableParent(el) {
+        var parent = el ? el.parentElement : null;
+        while (parent && parent !== document.body && parent !== document.documentElement) {
+          var style = window.getComputedStyle ? window.getComputedStyle(parent) : null;
+          var oy = style ? style.overflowY : '';
+          if ((oy === 'auto' || oy === 'scroll' || oy === 'overlay') && parent.scrollHeight > parent.clientHeight) {
+            return parent;
+          }
+          parent = parent.parentElement;
+        }
+        return null;
+      }
+
+      function forceScrollToElement(targetEl) {
         if (!targetEl) return;
+
+        try {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (e) {
+          try {
+            targetEl.scrollIntoView(true);
+          } catch (e2) {}
+        }
+
         var headerEl = document.querySelector('header');
         var headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 84;
         var rect = targetEl.getBoundingClientRect();
-        var absoluteTop = rect.top + window.pageYOffset - headerHeight - 16;
-        var finalY = Math.max(0, absoluteTop);
-        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var currentY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+        var desiredWindowY = Math.max(0, currentY + rect.top - headerHeight - 16);
 
-        try {
-          window.scrollTo({
-            top: finalY,
-            behavior: prefersReduced ? 'auto' : 'smooth'
-          });
-        } catch (e) {
-          window.scrollTo(0, finalY);
+        window.scrollTo(0, desiredWindowY);
+
+        var scrollContainer = findScrollableParent(targetEl);
+        if (scrollContainer) {
+          var cRect = scrollContainer.getBoundingClientRect();
+          var relTop = rect.top - cRect.top + scrollContainer.scrollTop - headerHeight - 12;
+          scrollContainer.scrollTop = Math.max(0, relTop);
         }
-
-        window.setTimeout(function () {
-          var checkRect = targetEl.getBoundingClientRect();
-          if (checkRect.top < 0 || checkRect.top > window.innerHeight - 60) {
-            try {
-              targetEl.scrollIntoView({
-                behavior: prefersReduced ? 'auto' : 'smooth',
-                block: 'nearest'
-              });
-            } catch (err) {}
-          }
-        }, 120);
       }
 
       function renderMobileDrawer(profileKey) {
@@ -1063,18 +1067,18 @@
           if (mode === 'whatsapp' && activeDrawer) {
             var mobileCta = activeDrawer.querySelector('[data-mobile-wa-cta]');
             if (mobileCta) {
-              smoothScrollToElement(mobileCta);
+              forceScrollToElement(mobileCta);
               return;
             }
           }
           if (activeDrawer) {
-            smoothScrollToElement(activeDrawer);
+            forceScrollToElement(activeDrawer);
           }
         } else {
           if (mode === 'whatsapp' && agendamentoCta) {
-            smoothScrollToElement(agendamentoCta);
+            forceScrollToElement(agendamentoCta);
           } else if (desktopPanel) {
-            smoothScrollToElement(desktopPanel);
+            forceScrollToElement(desktopPanel);
           }
         }
       }
@@ -1145,7 +1149,7 @@
             var target = document.querySelector(selector);
             if (target) {
               e.preventDefault();
-              smoothScrollToElement(target);
+              forceScrollToElement(target);
             }
           }
         });
