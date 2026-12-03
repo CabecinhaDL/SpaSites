@@ -75,7 +75,7 @@
     }
 
     html {
-      scroll-behavior: auto !important;
+      scroll-behavior: auto;
       scroll-padding-top: 96px;
       -webkit-text-size-adjust: 100%;
     }
@@ -83,7 +83,7 @@
     section[id],
     #painel-perfil-ativo,
     #bloco-agendamento-cta,
-    #desktop-inline-card-slot,
+    #card-setor-selecionado,
     .mobile-profile-drawer,
     [data-mobile-wa-cta] {
       scroll-margin-top: 108px;
@@ -248,8 +248,8 @@
       color: var(--accent-ink);
     }
 
-    .desktop-inline-card {
-      display: none;
+    .sector-detail-card {
+      display: block;
       margin-top: 8px;
       margin-bottom: 24px;
       padding: 24px 28px;
@@ -257,16 +257,11 @@
       border: 1px solid var(--accent);
       background-color: var(--surface);
       color: var(--ink);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
-    }
-
-    .desktop-inline-card.is-open {
-      display: block;
     }
 
     @media (max-width: 1023px) {
-      .desktop-inline-card {
-        display: none !important;
+      .sector-detail-card {
+        display: none;
       }
     }
 
@@ -480,7 +475,7 @@
             </h2>
           </div>
           <p class="text-base text-[var(--muted)] max-w-md">
-            Ao tocar no cartão, abrimos um card com as informações e o CTA do WhatsApp <strong class="text-[var(--ink)]">(69) 98108-7781</strong> logo abaixo da linha do cartão e rolamos até ele.
+            Ao tocar no cartão, a tela rola até o card/painel com as informações e o botão de WhatsApp <strong class="text-[var(--ink)]">(69) 98108-7781</strong> — ou use o botão de agendamento para ir direto ao botão do WhatsApp.
           </p>
         </div>
 
@@ -618,7 +613,7 @@
           </div>
         </div>
 
-        <div id="desktop-inline-card-slot" class="desktop-inline-card is-open" tabindex="-1"></div>
+        <div id="card-setor-selecionado" class="sector-detail-card" tabindex="-1"></div>
 
         <div
           id="painel-perfil-ativo"
@@ -867,7 +862,6 @@
       };
 
       var activeProfileKey = 'autonomo';
-      var activeScrollTimer = null;
 
       function readSession(key) {
         try {
@@ -948,88 +942,53 @@
         return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(mainText + '\n\n' + metaText);
       }
 
-      function unstickAndScrollTo(targetEl) {
-        if (!targetEl) return;
+      function rollToCardElement(el) {
+        if (!el) return;
 
-        if (activeScrollTimer) {
-          clearInterval(activeScrollTimer);
-          activeScrollTimer = null;
-        }
-
-        var prevHtmlBehavior = document.documentElement.style.scrollBehavior;
-        var prevBodyBehavior = document.body.style.scrollBehavior;
-        document.documentElement.style.scrollBehavior = 'auto';
-        document.body.style.scrollBehavior = 'auto';
-
-        var stepCount = 0;
-        var runStep = function () {
-          stepCount += 1;
+        var doRoll = function () {
           var headerEl = document.querySelector('header');
-          var headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 84;
-          var rect = targetEl.getBoundingClientRect();
-          var currentTop =
-            window.pageYOffset ||
-            window.scrollY ||
-            document.documentElement.scrollTop ||
-            document.body.scrollTop ||
-            0;
+          var headerOffset = (headerEl ? headerEl.offsetHeight : 84) + 16;
+          var rect = el.getBoundingClientRect();
+          var y = Math.max(0, window.pageYOffset + rect.top - headerOffset);
 
-          var desiredTop = Math.max(0, Math.round(currentTop + rect.top - headerHeight - 18));
-
-          try {
-            window.scrollTo({ top: desiredTop, left: 0, behavior: 'instant' });
-          } catch (e) {
-            window.scrollTo(0, desiredTop);
-          }
-
-          document.documentElement.scrollTop = desiredTop;
-          document.body.scrollTop = desiredTop;
-          if (document.scrollingElement) {
-            document.scrollingElement.scrollTop = desiredTop;
-          }
-
-          if (stepCount >= 5) {
-            clearInterval(activeScrollTimer);
-            activeScrollTimer = null;
-            document.documentElement.style.scrollBehavior = prevHtmlBehavior;
-            document.body.style.scrollBehavior = prevBodyBehavior;
-          }
+          window.scrollTo({
+            top: y,
+            left: 0,
+            behavior: 'auto'
+          });
         };
 
-        runStep();
+        doRoll();
         if (window.requestAnimationFrame) {
-          window.requestAnimationFrame(runStep);
+          window.requestAnimationFrame(doRoll);
         }
-        activeScrollTimer = setInterval(runStep, 45);
       }
 
       var gridEl = document.getElementById('profiles-grid');
-      var desktopInlineCard = document.getElementById('desktop-inline-card-slot');
+      var sectorDetailCard = document.getElementById('card-setor-selecionado');
 
-      function placeDesktopInlineCardAfterRow(profileKey) {
-        if (!gridEl || !desktopInlineCard) return;
+      function updateSectorDetailCard(profileKey) {
+        if (!gridEl || !sectorDetailCard) return;
         var cells = [].slice.call(gridEl.querySelectorAll('[data-profile-cell]'));
         var targetCell = gridEl.querySelector('[data-profile-cell="' + profileKey + '"]');
-        if (!targetCell || cells.length === 0) return;
-
-        var cellTop = targetCell.offsetTop;
-        var rowEndCell = targetCell;
-
-        for (var i = 0; i < cells.length; i++) {
-          if (Math.abs(cells[i].offsetTop - cellTop) <= 8) {
-            rowEndCell = cells[i];
+        if (targetCell && cells.length > 0) {
+          var rowTop = targetCell.offsetTop;
+          var lastInRow = targetCell;
+          for (var i = 0; i < cells.length; i++) {
+            if (Math.abs(cells[i].offsetTop - rowTop) <= 8) {
+              lastInRow = cells[i];
+            }
           }
-        }
-
-        if (rowEndCell.nextElementSibling !== desktopInlineCard) {
-          rowEndCell.insertAdjacentElement('afterend', desktopInlineCard);
+          if (lastInRow.nextElementSibling !== sectorDetailCard) {
+            lastInRow.insertAdjacentElement('afterend', sectorDetailCard);
+          }
         }
 
         var prof = PROFILES[profileKey] || PROFILES.autonomo;
         var waUrl = buildTrackedUrl(profileKey, 'perfil_card_desktop');
         var originText = formatOriginString();
 
-        desktopInlineCard.innerHTML =
+        sectorDetailCard.innerHTML =
           '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">' +
             '<div class="lg:col-span-8">' +
               '<div class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-1">' + prof.code + '</div>' +
@@ -1040,19 +999,17 @@
               '<div class="text-[11px] font-mono text-[var(--muted)] break-all">Sessão: ' + sessionRef + ' | Origem: ' + originText + '</div>' +
             '</div>' +
             '<div class="lg:col-span-4 flex lg:justify-end">' +
-              '<a id="desktop-inline-wa-cta" href="' + waUrl + '" data-wa-inline-profile="' + profileKey + '" target="_blank" rel="noopener noreferrer" class="btn-exec w-full lg:w-auto">' +
+              '<a id="sector-card-wa-cta" href="' + waUrl + '" data-wa-inline-profile="' + profileKey + '" target="_blank" rel="noopener noreferrer" class="btn-exec w-full lg:w-auto">' +
                 '<span>' + prof.ctaText + '</span>' +
                 '<span aria-hidden="true">&rarr;</span>' +
               '</a>' +
             '</div>' +
           '</div>';
 
-        desktopInlineCard.classList.add('is-open');
-
-        var inlineLink = desktopInlineCard.querySelector('[data-wa-inline-profile]');
-        if (inlineLink) {
-          inlineLink.addEventListener('click', function () {
-            inlineLink.setAttribute('href', buildTrackedUrl(profileKey, 'perfil_card_desktop'));
+        var cardLink = sectorDetailCard.querySelector('[data-wa-inline-profile]');
+        if (cardLink) {
+          cardLink.addEventListener('click', function () {
+            cardLink.setAttribute('href', buildTrackedUrl(profileKey, 'perfil_card_desktop'));
           });
         }
       }
@@ -1110,7 +1067,7 @@
         });
 
         syncAllMobileDrawers();
-        placeDesktopInlineCardAfterRow(activeProfileKey);
+        updateSectorDetailCard(activeProfileKey);
       }
 
       var profileButtons = document.querySelectorAll('[data-profile-key]');
@@ -1126,39 +1083,39 @@
       var elRoute = document.getElementById('prof-route');
       var elBtnLabel = document.getElementById('btn-perfil-whatsapp-label');
 
-      function scrollToSelectedMode(profileKey, mode) {
+      function rollToProfileInfo(profileKey, mode) {
         var isMobile = window.innerWidth < 1024;
         if (isMobile) {
           var activeDrawer = document.querySelector('[data-mobile-drawer="' + profileKey + '"]');
           if (mode === 'whatsapp' && activeDrawer) {
             var mobileCta = activeDrawer.querySelector('[data-mobile-wa-cta]');
             if (mobileCta) {
-              unstickAndScrollTo(mobileCta);
+              rollToCardElement(mobileCta);
               return;
             }
           }
           if (activeDrawer) {
-            unstickAndScrollTo(activeDrawer);
+            rollToCardElement(activeDrawer);
           }
           return;
         }
 
         if (mode === 'whatsapp') {
-          var inlineCta = document.getElementById('desktop-inline-wa-cta');
-          if (inlineCta) {
-            unstickAndScrollTo(inlineCta);
+          var cardCta = document.getElementById('sector-card-wa-cta');
+          if (cardCta) {
+            rollToCardElement(cardCta);
             return;
           }
           if (agendamentoCta) {
-            unstickAndScrollTo(agendamentoCta);
+            rollToCardElement(agendamentoCta);
             return;
           }
         }
 
-        if (desktopInlineCard && desktopInlineCard.classList.contains('is-open')) {
-          unstickAndScrollTo(desktopInlineCard);
+        if (sectorDetailCard) {
+          rollToCardElement(sectorDetailCard);
         } else if (desktopPanel) {
-          unstickAndScrollTo(desktopPanel);
+          rollToCardElement(desktopPanel);
         }
       }
 
@@ -1198,7 +1155,7 @@
         refreshTelemetryAndLinks();
 
         if (shouldScroll) {
-          scrollToSelectedMode(profileKey, mode);
+          rollToProfileInfo(profileKey, mode);
         }
       }
 
@@ -1225,7 +1182,7 @@
             var target = document.querySelector(selector);
             if (target) {
               e.preventDefault();
-              unstickAndScrollTo(target);
+              rollToCardElement(target);
             }
           }
         });
@@ -1266,7 +1223,7 @@
       window.addEventListener('load', updateScrollTones, { passive: true });
       window.addEventListener('resize', function () {
         updateScrollTones();
-        placeDesktopInlineCardAfterRow(activeProfileKey);
+        updateSectorDetailCard(activeProfileKey);
       }, { passive: true });
       window.addEventListener('scroll', function () {
         if (toneRaf) return;
