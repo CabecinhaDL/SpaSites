@@ -83,6 +83,7 @@
     section[id],
     #painel-perfil-ativo,
     #bloco-agendamento-cta,
+    #desktop-inline-card-slot,
     .mobile-profile-drawer,
     [data-mobile-wa-cta] {
       scroll-margin-top: 108px;
@@ -245,6 +246,28 @@
       background-color: var(--accent);
       border-color: var(--accent);
       color: var(--accent-ink);
+    }
+
+    .desktop-inline-card {
+      display: none;
+      margin-top: 8px;
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background-color: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    .desktop-inline-card.is-open {
+      display: block;
+    }
+
+    @media (max-width: 1023px) {
+      .desktop-inline-card {
+        display: none !important;
+      }
     }
 
     .mobile-profile-drawer {
@@ -457,12 +480,12 @@
             </h2>
           </div>
           <p class="text-base text-[var(--muted)] max-w-md">
-            Ao tocar no cartão, a tela desce até o card/painel de reforço com as informações e o botão de WhatsApp <strong class="text-[var(--ink)]">(69) 98108-7781</strong> — ou use o botão de agendamento para ir direto ao botão do WhatsApp.
+            Ao tocar no cartão, abrimos um card com as informações e o CTA do WhatsApp <strong class="text-[var(--ink)]">(69) 98108-7781</strong> logo abaixo da linha do cartão e rolamos até ele.
           </p>
         </div>
 
-        <div role="tablist" aria-label="Perfis e segmentos para site" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-          <div class="flex flex-col">
+        <div id="profiles-grid" role="tablist" aria-label="Perfis e segmentos para site" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+          <div class="flex flex-col" data-profile-cell="autonomo">
             <button
               type="button"
               role="tab"
@@ -484,7 +507,7 @@
             <div id="mobile-drawer-autonomo" data-mobile-drawer="autonomo" class="mobile-profile-drawer is-open"></div>
           </div>
 
-          <div class="flex flex-col">
+          <div class="flex flex-col" data-profile-cell="empresa_subnichada">
             <button
               type="button"
               role="tab"
@@ -506,7 +529,7 @@
             <div id="mobile-drawer-empresa_subnichada" data-mobile-drawer="empresa_subnichada" class="mobile-profile-drawer"></div>
           </div>
 
-          <div class="flex flex-col">
+          <div class="flex flex-col" data-profile-cell="referencia_visual">
             <button
               type="button"
               role="tab"
@@ -528,7 +551,7 @@
             <div id="mobile-drawer-referencia_visual" data-mobile-drawer="referencia_visual" class="mobile-profile-drawer"></div>
           </div>
 
-          <div class="flex flex-col">
+          <div class="flex flex-col" data-profile-cell="clinicas_saude">
             <button
               type="button"
               role="tab"
@@ -550,7 +573,7 @@
             <div id="mobile-drawer-clinicas_saude" data-mobile-drawer="clinicas_saude" class="mobile-profile-drawer"></div>
           </div>
 
-          <div class="flex flex-col">
+          <div class="flex flex-col" data-profile-cell="imoveis_veiculos">
             <button
               type="button"
               role="tab"
@@ -572,7 +595,7 @@
             <div id="mobile-drawer-imoveis_veiculos" data-mobile-drawer="imoveis_veiculos" class="mobile-profile-drawer"></div>
           </div>
 
-          <div class="flex flex-col">
+          <div class="flex flex-col" data-profile-cell="comercio_servicos">
             <button
               type="button"
               role="tab"
@@ -594,6 +617,8 @@
             <div id="mobile-drawer-comercio_servicos" data-mobile-drawer="comercio_servicos" class="mobile-profile-drawer"></div>
           </div>
         </div>
+
+        <div id="desktop-inline-card-slot" class="desktop-inline-card is-open" tabindex="-1"></div>
 
         <div
           id="painel-perfil-ativo"
@@ -842,6 +867,7 @@
       };
 
       var activeProfileKey = 'autonomo';
+      var activeScrollTimer = null;
 
       function readSession(key) {
         try {
@@ -922,42 +948,112 @@
         return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(mainText + '\n\n' + metaText);
       }
 
-      function jumpDownToElement(targetEl) {
+      function unstickAndScrollTo(targetEl) {
         if (!targetEl) return;
 
-        var applyJump = function () {
+        if (activeScrollTimer) {
+          clearInterval(activeScrollTimer);
+          activeScrollTimer = null;
+        }
+
+        var prevHtmlBehavior = document.documentElement.style.scrollBehavior;
+        var prevBodyBehavior = document.body.style.scrollBehavior;
+        document.documentElement.style.scrollBehavior = 'auto';
+        document.body.style.scrollBehavior = 'auto';
+
+        var stepCount = 0;
+        var runStep = function () {
+          stepCount += 1;
           var headerEl = document.querySelector('header');
           var headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 84;
           var rect = targetEl.getBoundingClientRect();
           var currentTop =
-            window.scrollY ||
             window.pageYOffset ||
+            window.scrollY ||
             document.documentElement.scrollTop ||
             document.body.scrollTop ||
             0;
 
-          var desiredTop = Math.max(0, currentTop + rect.top - headerHeight - 16);
+          var desiredTop = Math.max(0, Math.round(currentTop + rect.top - headerHeight - 18));
 
-          window.scrollTo(0, desiredTop);
+          try {
+            window.scrollTo({ top: desiredTop, left: 0, behavior: 'instant' });
+          } catch (e) {
+            window.scrollTo(0, desiredTop);
+          }
+
           document.documentElement.scrollTop = desiredTop;
           document.body.scrollTop = desiredTop;
           if (document.scrollingElement) {
             document.scrollingElement.scrollTop = desiredTop;
           }
 
-          try {
-            targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
-          } catch (e) {}
+          if (stepCount >= 5) {
+            clearInterval(activeScrollTimer);
+            activeScrollTimer = null;
+            document.documentElement.style.scrollBehavior = prevHtmlBehavior;
+            document.body.style.scrollBehavior = prevBodyBehavior;
+          }
         };
 
-        applyJump();
+        runStep();
         if (window.requestAnimationFrame) {
-          window.requestAnimationFrame(function () {
-            applyJump();
-            setTimeout(applyJump, 50);
+          window.requestAnimationFrame(runStep);
+        }
+        activeScrollTimer = setInterval(runStep, 45);
+      }
+
+      var gridEl = document.getElementById('profiles-grid');
+      var desktopInlineCard = document.getElementById('desktop-inline-card-slot');
+
+      function placeDesktopInlineCardAfterRow(profileKey) {
+        if (!gridEl || !desktopInlineCard) return;
+        var cells = [].slice.call(gridEl.querySelectorAll('[data-profile-cell]'));
+        var targetCell = gridEl.querySelector('[data-profile-cell="' + profileKey + '"]');
+        if (!targetCell || cells.length === 0) return;
+
+        var cellTop = targetCell.offsetTop;
+        var rowEndCell = targetCell;
+
+        for (var i = 0; i < cells.length; i++) {
+          if (Math.abs(cells[i].offsetTop - cellTop) <= 8) {
+            rowEndCell = cells[i];
+          }
+        }
+
+        if (rowEndCell.nextElementSibling !== desktopInlineCard) {
+          rowEndCell.insertAdjacentElement('afterend', desktopInlineCard);
+        }
+
+        var prof = PROFILES[profileKey] || PROFILES.autonomo;
+        var waUrl = buildTrackedUrl(profileKey, 'perfil_card_desktop');
+        var originText = formatOriginString();
+
+        desktopInlineCard.innerHTML =
+          '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">' +
+            '<div class="lg:col-span-8">' +
+              '<div class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-1">' + prof.code + '</div>' +
+              '<h4 class="font-editorial text-2xl sm:text-3xl mb-2">' + prof.title + '</h4>' +
+              '<p class="text-sm sm:text-base text-[var(--muted)] mb-2">' + prof.summary + '</p>' +
+              '<p class="text-sm font-bold text-[var(--ink)] mb-2">' + prof.reinforcement + '</p>' +
+              '<div class="text-xs font-mono text-[var(--accent)] mb-1">' + prof.route + '</div>' +
+              '<div class="text-[11px] font-mono text-[var(--muted)] break-all">Sessão: ' + sessionRef + ' | Origem: ' + originText + '</div>' +
+            '</div>' +
+            '<div class="lg:col-span-4 flex lg:justify-end">' +
+              '<a id="desktop-inline-wa-cta" href="' + waUrl + '" data-wa-inline-profile="' + profileKey + '" target="_blank" rel="noopener noreferrer" class="btn-exec w-full lg:w-auto">' +
+                '<span>' + prof.ctaText + '</span>' +
+                '<span aria-hidden="true">&rarr;</span>' +
+              '</a>' +
+            '</div>' +
+          '</div>';
+
+        desktopInlineCard.classList.add('is-open');
+
+        var inlineLink = desktopInlineCard.querySelector('[data-wa-inline-profile]');
+        if (inlineLink) {
+          inlineLink.addEventListener('click', function () {
+            inlineLink.setAttribute('href', buildTrackedUrl(profileKey, 'perfil_card_desktop'));
           });
-        } else {
-          setTimeout(applyJump, 50);
         }
       }
 
@@ -1014,6 +1110,7 @@
         });
 
         syncAllMobileDrawers();
+        placeDesktopInlineCardAfterRow(activeProfileKey);
       }
 
       var profileButtons = document.querySelectorAll('[data-profile-key]');
@@ -1029,27 +1126,39 @@
       var elRoute = document.getElementById('prof-route');
       var elBtnLabel = document.getElementById('btn-perfil-whatsapp-label');
 
-      function scrollToTargetMode(profileKey, mode) {
+      function scrollToSelectedMode(profileKey, mode) {
         var isMobile = window.innerWidth < 1024;
         if (isMobile) {
           var activeDrawer = document.querySelector('[data-mobile-drawer="' + profileKey + '"]');
           if (mode === 'whatsapp' && activeDrawer) {
             var mobileCta = activeDrawer.querySelector('[data-mobile-wa-cta]');
             if (mobileCta) {
-              jumpDownToElement(mobileCta);
+              unstickAndScrollTo(mobileCta);
               return;
             }
           }
           if (activeDrawer) {
-            jumpDownToElement(activeDrawer);
+            unstickAndScrollTo(activeDrawer);
           }
           return;
         }
 
-        if (mode === 'whatsapp' && agendamentoCta) {
-          jumpDownToElement(agendamentoCta);
+        if (mode === 'whatsapp') {
+          var inlineCta = document.getElementById('desktop-inline-wa-cta');
+          if (inlineCta) {
+            unstickAndScrollTo(inlineCta);
+            return;
+          }
+          if (agendamentoCta) {
+            unstickAndScrollTo(agendamentoCta);
+            return;
+          }
+        }
+
+        if (desktopInlineCard && desktopInlineCard.classList.contains('is-open')) {
+          unstickAndScrollTo(desktopInlineCard);
         } else if (desktopPanel) {
-          jumpDownToElement(desktopPanel);
+          unstickAndScrollTo(desktopPanel);
         }
       }
 
@@ -1089,7 +1198,7 @@
         refreshTelemetryAndLinks();
 
         if (shouldScroll) {
-          scrollToTargetMode(profileKey, mode);
+          scrollToSelectedMode(profileKey, mode);
         }
       }
 
@@ -1116,7 +1225,7 @@
             var target = document.querySelector(selector);
             if (target) {
               e.preventDefault();
-              jumpDownToElement(target);
+              unstickAndScrollTo(target);
             }
           }
         });
@@ -1155,7 +1264,10 @@
 
       updateScrollTones();
       window.addEventListener('load', updateScrollTones, { passive: true });
-      window.addEventListener('resize', updateScrollTones, { passive: true });
+      window.addEventListener('resize', function () {
+        updateScrollTones();
+        placeDesktopInlineCardAfterRow(activeProfileKey);
+      }, { passive: true });
       window.addEventListener('scroll', function () {
         if (toneRaf) return;
         toneRaf = window.requestAnimationFrame(function () {
