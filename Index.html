@@ -1,1238 +1,1043 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SITES SOB MEDIDA // R$ 197 Autônomos &amp; R$ 297 Empresas — Rondônia</title>
-  <meta name="description" content="Site para Autônomos por R$ 197 e Site Subnichado para Empresas por R$ 297 com CTA direto no WhatsApp, estrutura pronta para tráfego pago e opção de referência visual em Porto Velho, Ariquemes e Rondônia." />
-  <meta name="theme-color" content="#000000" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SITES // RO — R$ 197 Autônomos & R$ 297 Empresas | Porto Velho, Ariquemes & Rondônia</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --font-display: 'Fraunces', Georgia, serif;
-      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --bg: #000000;
-      --surface: #0e1013;
-      --ink: #f5f6f8;
-      --muted: #b0b6bf;
-      --line: #272b33;
-      --accent: #38bdf8;
-      --accent-ink: #04121a;
-      --btn-bg: #f5f6f8;
-      --btn-ink: #07080a;
-    }
-
-    .t0 {
-      --bg: #000000;
-      --surface: #0c0e12;
-      --ink: #f5f6f8;
-      --muted: #b3b9c2;
-      --line: #262a32;
-      --accent: #38bdf8;
-      --accent-ink: #04121a;
-      --btn-bg: #f5f6f8;
-      --btn-ink: #07080a;
-    }
-
-    .t1 {
-      --bg: #1a1c20;
-      --surface: #23262c;
-      --ink: #f5f6f8;
-      --muted: #c4c9d1;
-      --line: #363b44;
-      --accent: #7dd3fc;
-      --accent-ink: #061822;
-      --btn-bg: #f5f6f8;
-      --btn-ink: #111317;
-    }
-
-    .t2 {
-      --bg: #b8bcc2;
-      --surface: #c8ccd1;
-      --ink: #0a0c0f;
-      --muted: #262b33;
-      --line: #8f959e;
-      --accent: #0369a1;
-      --accent-ink: #ffffff;
-      --btn-bg: #0a0c0f;
-      --btn-ink: #ffffff;
-    }
-
-    .t3 {
-      --bg: #ffffff;
-      --surface: #f4f5f7;
-      --ink: #0a0c0f;
-      --muted: #374151;
-      --line: #d1d5db;
-      --accent: #0284c7;
-      --accent-ink: #ffffff;
-      --btn-bg: #0a0c0f;
-      --btn-ink: #ffffff;
-    }
-
+    /* Tipografia base e fundo escuro de alta legibilidade */
     html {
-      scroll-behavior: auto;
-      scroll-padding-top: 96px;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    section[id],
-    #painel-perfil-ativo,
-    #bloco-agendamento-cta,
-    #card-setor-selecionado,
-    .mobile-profile-drawer,
-    [data-mobile-wa-cta] {
-      scroll-margin-top: 108px;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      margin: 0;
-      font-family: var(--font-sans);
-      font-size: 19px;
-      line-height: 1.72;
-      background-color: #000000;
-      color: #f5f6f8;
-      padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
-      -webkit-font-smoothing: antialiased;
+      background-color: #070a10;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(34, 197, 94, 0.11), transparent 34%);
+      color: #f3f6fc;
+      overflow-x: hidden;
     }
 
-    header, section, footer {
-      background-color: var(--bg);
-      color: var(--ink);
-      transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    ::selection {
-      background-color: var(--accent);
-      color: var(--accent-ink);
-    }
-
-    .wrap {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    .font-editorial {
-      font-family: var(--font-display);
-      font-weight: 300;
-      letter-spacing: -0.02em;
-    }
-
-    .eyebrow {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin: 0 0 18px;
-    }
-
-    .accent-rule {
-      width: 64px;
-      height: 2px;
-      background-color: var(--accent);
-      margin: 30px 0;
-    }
-
-    .btn-exec {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      min-height: 54px;
-      padding: 15px 28px;
-      background-color: var(--btn-bg);
-      color: var(--btn-ink);
-      border: 1px solid var(--btn-bg);
-      border-radius: 6px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .btn-exec:hover {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
-    }
-
-    .btn-exec-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      min-height: 54px;
-      padding: 15px 28px;
-      background-color: transparent;
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .btn-exec-ghost:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .profile-card-btn {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: left;
-      padding: 20px 22px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background-color: var(--surface);
-      color: var(--ink);
-      cursor: pointer;
-      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .profile-card-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .profile-card-btn[aria-selected="true"] {
-      border-color: var(--accent);
-      box-shadow: inset 0 0 0 1px var(--accent);
-    }
-
-    .schedule-jump-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 12px;
-      min-height: 40px;
-      padding: 8px 14px;
-      border-radius: 6px;
-      border: 1px solid var(--line);
-      background-color: transparent;
-      color: var(--ink);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .schedule-jump-btn:hover {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
-    }
-
-    .sector-detail-card {
-      display: block;
-      margin-top: 8px;
-      margin-bottom: 24px;
-      padding: 24px 28px;
-      border-radius: 8px;
-      border: 1px solid var(--accent);
-      background-color: var(--surface);
-      color: var(--ink);
-    }
-
-    @media (max-width: 1023px) {
-      .sector-detail-card {
-        display: none;
-      }
-    }
-
-    .mobile-profile-drawer {
-      display: none;
-      margin-top: 12px;
-      padding: 18px;
-      border-radius: 8px;
-      border: 1px solid var(--accent);
-      background-color: var(--surface);
-      color: var(--ink);
-    }
-
-    .mobile-profile-drawer.is-open {
-      display: block;
-    }
-
-    @media (min-width: 1024px) {
-      .mobile-profile-drawer {
-        display: none !important;
-      }
+    pre,
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     }
   </style>
 </head>
-
-<body>
-  <header class="t0 border-b border-[var(--line)] sticky top-0 z-40" data-tone>
-    <div class="wrap flex flex-wrap items-center justify-between gap-4 py-4">
-      <a href="#topo" data-anchor-scroll="#topo" class="flex items-center gap-3 no-underline">
-        <span class="inline-block h-2.5 w-2.5 rounded-sm bg-[var(--accent)]" aria-hidden="true"></span>
-        <span class="text-base font-bold tracking-[0.22em] uppercase">WEB // RO</span>
-        <span class="hidden sm:inline-block text-xs font-medium tracking-widest text-[var(--muted)] border-l border-[var(--line)] pl-3">
-          R$ 197 Autônomos · R$ 297 Empresas
+<body class="min-h-screen antialiased selection:bg-sky-400/25 selection:text-sky-200">
+  <!-- Barra superior fixa com navegação rápida e CTA direto para o WhatsApp -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#070a10]/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <a href="#topo" class="inline-flex items-center gap-2.5 text-sm font-bold tracking-wide text-white">
+        <span>SITES // RO</span>
+        <span class="rounded-full border border-sky-400/35 bg-sky-400/15 px-2.5 py-0.5 text-xs font-semibold text-sky-300">
+          R$ 197 · R$ 297
         </span>
       </a>
 
-      <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-[0.16em]">
-        <a href="#ofertas" data-anchor-scroll="#ofertas" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">R$ 197 vs. R$ 297</a>
-        <a href="#estilo-e-trafego" data-anchor-scroll="#estilo-e-trafego" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">Tráfego &amp; Estilo</a>
-        <a href="#perfis" data-anchor-scroll="#perfis" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">Escolha por Perfil</a>
-        <a href="#fechamento" data-anchor-scroll="#fechamento" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">WhatsApp Direto</a>
+      <nav aria-label="Navegação principal" class="hidden items-center gap-5 text-sm text-slate-300 md:flex">
+        <a href="#formatos" class="transition hover:text-white">R$ 197 vs. R$ 297</a>
+        <a href="#pilares" class="transition hover:text-white">Tráfego &amp; Estilo</a>
+        <a href="#perfis" class="transition hover:text-white">6 Perfis</a>
+        <a href="#origem" class="transition hover:text-white">Rastreio de Origem</a>
       </nav>
 
       <a
-        href="https://wa.me/5569981087781"
-        data-wa-route="header_direto"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-exec !min-h-[44px] !py-2.5 !px-4 !text-xs"
+        href="#"
+        data-wa-action="topbar_cta"
+        class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-emerald-400 sm:text-sm"
       >
-        Chamar no WhatsApp
+        WhatsApp (69) 98108-7781
       </a>
     </div>
   </header>
 
-  <main id="topo">
-    <section class="t0 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
-      <div class="wrap">
-        <p class="eyebrow">PORTO VELHO, ARIQUEMES &amp; RONDÔNIA • SITES COM CTA NO WHATSAPP</p>
-        <h1 class="font-editorial text-4xl sm:text-6xl lg:text-[4.1rem] leading-[1.08] max-w-4xl">
-          Site para Autônomos por R$ 197 e Site Subnichado para Empresas por R$ 297 — pronto para tráfego e WhatsApp.
+  <main id="topo" class="mx-auto max-w-6xl space-y-16 px-4 py-8 sm:px-6 sm:py-12">
+    <!-- 1. HERO: Oferta principal, botões diretos no WhatsApp e faixa ao vivo de origem -->
+    <section class="space-y-6 rounded-2xl border border-white/10 bg-[#101622]/90 p-5 sm:p-8">
+      <div class="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sky-300">
+        Porto Velho, Ariquemes &amp; Rondônia • Casa Pronta para Tráfego Pago
+      </div>
+
+      <div class="space-y-4">
+        <h1 class="max-w-4xl text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+          Site para Autônomos por R$ 197 e Site Subnichado para Empresas por R$ 297 — pronto para tráfego pago e WhatsApp.
         </h1>
-        <div class="accent-rule"></div>
-        <p class="text-lg sm:text-xl text-[var(--muted)] max-w-3xl mb-10">
-          Quem não tem site perde espaço na busca e joga tráfego pago no escuro. Estruturamos páginas diretas com <strong class="text-[var(--ink)] font-semibold">botão CTA direto para o WhatsApp (69) 98108-7781</strong>, base organizada para receber campanhas e opção de adaptar o estilo ou referência visual que você mostrar.
+        <p class="max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
+          Sem tráfego pago não se escala, mas jogar clique em destino bagunçado queima caixa. Deixamos a casa organizada com subnichagem, opção de adaptar o estilo ou referência visual que você mostrar e CTA direto para o WhatsApp <strong class="text-white">(69) 98108-7781</strong> com rastreamento completo da origem.
         </p>
-
-        <div class="flex flex-wrap items-center gap-4">
-          <a href="#ofertas" data-anchor-scroll="#ofertas" class="btn-exec">
-            <span>Ver R$ 197 e R$ 297</span>
-            <span aria-hidden="true">&rarr;</span>
-          </a>
-          <a href="#perfis" data-anchor-scroll="#perfis" class="btn-exec-ghost">
-            <span>Selecionar Meu Perfil</span>
-          </a>
-        </div>
       </div>
-    </section>
 
-    <section id="ofertas" class="t1 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
-      <div class="wrap">
-        <p class="eyebrow">VALORES DEFINIDOS • ENTREGA DIRETA DE SITE</p>
-        <h2 class="font-editorial text-3xl sm:text-5xl leading-tight max-w-3xl mb-4">
-          Dois formatos claros para colocar sua operação no ar sem enrolação.
-        </h2>
-        <p class="text-[var(--muted)] max-w-3xl mb-12">
-          Foco puro em site funcional, organizado para receber tráfego pago e mandar o contato direto para o WhatsApp — sem misturar com arquitetura complexa de infraestrutura.
-        </p>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-8 sm:p-10 flex flex-col justify-between">
-            <div>
-              <div class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
-                OPÇÃO 01 // AUTÔNOMO &amp; EXECUTIVO
-              </div>
-              <div class="font-editorial text-4xl sm:text-5xl text-[var(--ink)] mb-2">
-                R$ 197
-              </div>
-              <h3 class="text-xl font-bold mb-4">
-                Site Individual com Posicionamento &amp; CTA no WhatsApp
-              </h3>
-              <p class="text-base text-[var(--muted)] mb-6">
-                Para profissionais autônomos e executivos que ainda não têm página própria e precisam apresentar o trabalho com clareza, receber visitantes de busca/anúncio e puxar a conversa direto no WhatsApp.
-              </p>
-              <ul class="space-y-2.5 text-base text-[var(--muted)] mb-8 list-disc pl-5">
-                <li><strong class="text-[var(--ink)]">Foco:</strong> apresentação profissional própria fora do improviso de rede social ou link solto.</li>
-                <li><strong class="text-[var(--ink)]">Conversão:</strong> botões de CTA direcionando para o WhatsApp com seus dados e número.</li>
-                <li><strong class="text-[var(--ink)]">Estilo:</strong> visual limpo e direto ou adaptado à referência que você escolher.</li>
-              </ul>
-            </div>
-
-            <a
-              href="https://wa.me/5569981087781"
-              data-wa-route="oferta_autonomo_197"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-exec w-full sm:w-auto self-start"
-            >
-              <span>Quero o Site Autônomo (R$ 197) • WhatsApp</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-          </article>
-
-          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-8 sm:p-10 flex flex-col justify-between">
-            <div>
-              <div class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
-                OPÇÃO 02 // EMPRESA SUBNICHADA
-              </div>
-              <div class="font-editorial text-4xl sm:text-5xl text-[var(--ink)] mb-2">
-                R$ 297
-              </div>
-              <h3 class="text-xl font-bold mb-4">
-                Site Subnichado Pronto para Tráfego Pago &amp; WhatsApp
-              </h3>
-              <p class="text-base text-[var(--muted)] mb-6">
-                Para empresas que precisam de um site falando a língua do subnicho, com casa organizada para receber tráfego pago sem jogar dinheiro fora e botão CTA direto para o WhatsApp.
-              </p>
-              <ul class="space-y-2.5 text-base text-[var(--muted)] mb-8 list-disc pl-5">
-                <li><strong class="text-[var(--ink)]">Subnichagem:</strong> mensagem alinhada ao segmento e à dor real de quem procura na região.</li>
-                <li><strong class="text-[var(--ink)]">Tráfego pago:</strong> estrutura preparada para receber campanhas e direcionar ao WhatsApp.</li>
-                <li><strong class="text-[var(--ink)]">Referência visual:</strong> adaptamos o layout com suas informações, serviços e número.</li>
-              </ul>
-            </div>
-
-            <a
-              href="https://wa.me/5569981087781"
-              data-wa-route="oferta_empresa_297"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-exec w-full sm:w-auto self-start"
-            >
-              <span>Quero o Site Empresa (R$ 297) • WhatsApp</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="estilo-e-trafego" class="t1 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
-      <div class="wrap">
-        <p class="eyebrow">COMO EXECUTAMOS • TRÁFEGO, ESTILO SOB PEDIDO &amp; CONEXÃO</p>
-        <h2 class="font-editorial text-3xl sm:text-5xl leading-tight max-w-3xl mb-4">
-          Casa organizada para tráfego — e liberdade total para mostrar o estilo que você quer.
-        </h2>
-        <p class="text-[var(--muted)] max-w-3xl mb-12">
-          A base por trás é limpa, rastreável e pronta para receber tráfego pago. Mas se você quiser um visual mais carregado ou mostrar um modelo de referência que curtiu, a gente adapta com suas informações e seu número.
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-8">
-            <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
-              01 // TRÁFEGO PAGO &amp; SUBNICHAGEM
-            </div>
-            <h3 class="text-xl font-bold mb-3">Destino certo antes de apertar o anúncio</h3>
-            <p class="text-base text-[var(--muted)]">
-              Mandar tráfego pago para perfil bagunçado queima orçamento. O site subnichado organiza a proposta, alinha a busca e manda direto para o WhatsApp.
-            </p>
-          </article>
-
-          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-8">
-            <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
-              02 // REFERÊNCIA VISUAL / ESTILO PRÓPRIO
-            </div>
-            <h3 class="text-xl font-bold mb-3">Mostra o site que você quer</h3>
-            <p class="text-base text-[var(--muted)]">
-              Curtiu um estilo visual específico — inclusive com mais efeitos ou "firula" se a pessoa preferir? Você mostra a referência, e a gente replica/adapta com seus dados, seu texto e seu número.
-            </p>
-          </article>
-
-          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-8">
-            <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
-              03 // FIM DE ANO &amp; MESAS COMPLEXAS
-            </div>
-            <h3 class="text-xl font-bold mb-3">Caixa rápido agora, radar aberto para o próximo passo</h3>
-            <p class="text-base text-[var(--muted)]">
-              Frente ágil para fechar negócios e levantar caixa no fim do ano, mantendo o radar aberto para identificar e se conectar com operações e mesas mais complexas.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="perfis" class="t2 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
-      <div class="wrap">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-          <div>
-            <p class="eyebrow">SELETOR INTERATIVO • REFORÇO ANTES DO WHATSAPP</p>
-            <h2 class="font-editorial text-3xl sm:text-5xl leading-tight max-w-3xl">
-              Toque no seu perfil para abrir o reforço e ir direto para o WhatsApp.
-            </h2>
-          </div>
-          <p class="text-base text-[var(--muted)] max-w-md">
-            Ao tocar no cartão, a tela rola até o card/painel com as informações e o botão de WhatsApp <strong class="text-[var(--ink)]">(69) 98108-7781</strong> — ou use o botão de agendamento para ir direto ao botão do WhatsApp.
-          </p>
-        </div>
-
-        <div id="profiles-grid" role="tablist" aria-label="Perfis e segmentos para site" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-          <div class="flex flex-col" data-profile-cell="autonomo">
-            <button
-              type="button"
-              role="tab"
-              aria-selected="true"
-              aria-expanded="true"
-              aria-controls="painel-perfil-ativo"
-              id="tab-prof-01"
-              data-profile-key="autonomo"
-              class="profile-card-btn w-full"
-            >
-              <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">PERFIL 01 • R$ 197</span>
-              <span class="text-lg font-bold">Autônomo &amp; Executivo</span>
-              <span class="text-sm text-[var(--muted)] mt-1">Página individual, autoridade e CTA no WhatsApp</span>
-            </button>
-            <button type="button" data-agendar-scroll="autonomo" class="schedule-jump-btn self-start">
-              <span>Agendar / Ir ao WhatsApp</span>
-              <span aria-hidden="true">&darr;</span>
-            </button>
-            <div id="mobile-drawer-autonomo" data-mobile-drawer="autonomo" class="mobile-profile-drawer is-open"></div>
-          </div>
-
-          <div class="flex flex-col" data-profile-cell="empresa_subnichada">
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-expanded="false"
-              aria-controls="painel-perfil-ativo"
-              id="tab-prof-02"
-              data-profile-key="empresa_subnichada"
-              class="profile-card-btn w-full"
-            >
-              <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">PERFIL 02 • R$ 297</span>
-              <span class="text-lg font-bold">Empresa Subnichada</span>
-              <span class="text-sm text-[var(--muted)] mt-1">Funil por segmento, tráfego pago e WhatsApp</span>
-            </button>
-            <button type="button" data-agendar-scroll="empresa_subnichada" class="schedule-jump-btn self-start">
-              <span>Agendar / Ir ao WhatsApp</span>
-              <span aria-hidden="true">&darr;</span>
-            </button>
-            <div id="mobile-drawer-empresa_subnichada" data-mobile-drawer="empresa_subnichada" class="mobile-profile-drawer"></div>
-          </div>
-
-          <div class="flex flex-col" data-profile-cell="referencia_visual">
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-expanded="false"
-              aria-controls="painel-perfil-ativo"
-              id="tab-prof-03"
-              data-profile-key="referencia_visual"
-              class="profile-card-btn w-full"
-            >
-              <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">PERFIL 03 • SOB REFERÊNCIA</span>
-              <span class="text-lg font-bold">Referência Visual / Estilo</span>
-              <span class="text-sm text-[var(--muted)] mt-1">Mostra o site que você quer e colocamos seus dados</span>
-            </button>
-            <button type="button" data-agendar-scroll="referencia_visual" class="schedule-jump-btn self-start">
-              <span>Agendar / Ir ao WhatsApp</span>
-              <span aria-hidden="true">&darr;</span>
-            </button>
-            <div id="mobile-drawer-referencia_visual" data-mobile-drawer="referencia_visual" class="mobile-profile-drawer"></div>
-          </div>
-
-          <div class="flex flex-col" data-profile-cell="clinicas_saude">
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-expanded="false"
-              aria-controls="painel-perfil-ativo"
-              id="tab-prof-04"
-              data-profile-key="clinicas_saude"
-              class="profile-card-btn w-full"
-            >
-              <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">PERFIL 04 • R$ 297</span>
-              <span class="text-lg font-bold">Clínicas, Odonto &amp; Estética</span>
-              <span class="text-sm text-[var(--muted)] mt-1">Subnicho por atendimento e agendamento no WhatsApp</span>
-            </button>
-            <button type="button" data-agendar-scroll="clinicas_saude" class="schedule-jump-btn self-start">
-              <span>Agendar / Ir ao WhatsApp</span>
-              <span aria-hidden="true">&darr;</span>
-            </button>
-            <div id="mobile-drawer-clinicas_saude" data-mobile-drawer="clinicas_saude" class="mobile-profile-drawer"></div>
-          </div>
-
-          <div class="flex flex-col" data-profile-cell="imoveis_veiculos">
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-expanded="false"
-              aria-controls="painel-perfil-ativo"
-              id="tab-prof-05"
-              data-profile-key="imoveis_veiculos"
-              class="profile-card-btn w-full"
-            >
-              <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">PERFIL 05 • R$ 297</span>
-              <span class="text-lg font-bold">Imobiliárias, Veículos &amp; Obras</span>
-              <span class="text-sm text-[var(--muted)] mt-1">Busca local, linha de oferta e contato direto</span>
-            </button>
-            <button type="button" data-agendar-scroll="imoveis_veiculos" class="schedule-jump-btn self-start">
-              <span>Agendar / Ir ao WhatsApp</span>
-              <span aria-hidden="true">&darr;</span>
-            </button>
-            <div id="mobile-drawer-imoveis_veiculos" data-mobile-drawer="imoveis_veiculos" class="mobile-profile-drawer"></div>
-          </div>
-
-          <div class="flex flex-col" data-profile-cell="comercio_servicos">
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-expanded="false"
-              aria-controls="painel-perfil-ativo"
-              id="tab-prof-06"
-              data-profile-key="comercio_servicos"
-              class="profile-card-btn w-full"
-            >
-              <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">PERFIL 06 • R$ 297</span>
-              <span class="text-lg font-bold">Comércio &amp; Serviços Locais</span>
-              <span class="text-sm text-[var(--muted)] mt-1">Casa arrumada para tráfego pago e giro de caixa</span>
-            </button>
-            <button type="button" data-agendar-scroll="comercio_servicos" class="schedule-jump-btn self-start">
-              <span>Agendar / Ir ao WhatsApp</span>
-              <span aria-hidden="true">&darr;</span>
-            </button>
-            <div id="mobile-drawer-comercio_servicos" data-mobile-drawer="comercio_servicos" class="mobile-profile-drawer"></div>
-          </div>
-        </div>
-
-        <div id="card-setor-selecionado" class="sector-detail-card" tabindex="-1"></div>
-
-        <div
-          id="painel-perfil-ativo"
-          role="tabpanel"
-          aria-labelledby="tab-prof-01"
-          tabindex="-1"
-          class="block rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-10"
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="#"
+          data-wa-action="hero_197"
+          data-profile="Autônomo & Executivo (R$ 197)"
+          class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
         >
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div class="lg:col-span-5 lg:border-r lg:border-[var(--line)] lg:pr-8">
-              <div id="prof-code" class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
-                PERFIL 01 // AUTÔNOMO &amp; EXECUTIVO • R$ 197
-              </div>
-              <h3 id="prof-title" class="font-editorial text-3xl sm:text-4xl mb-4">
-                Autônomo &amp; Executivo
-              </h3>
-              <p id="prof-summary" class="text-base text-[var(--muted)] mb-4">
-                Página própria por R$ 197 para autônomos e executivos apresentarem o serviço com clareza e puxarem o contato direto para o WhatsApp.
-              </p>
-              <p id="prof-reinforcement" class="text-sm font-bold text-[var(--ink)] mb-6">
-                Reforço: ter um endereço próprio tira você da dependência de perfil solto e dá clareza imediata na conversa.
-              </p>
-              <div class="rounded border border-[var(--line)] p-4">
-                <div class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)] mb-1">
-                  FORMATO &amp; ROTA
-                </div>
-                <div id="prof-route" class="text-xs sm:text-sm font-mono">
-                  Site R$ 197 &rarr; Leitura Clara &rarr; Botão CTA &rarr; WhatsApp (69) 98108-7781
-                </div>
-              </div>
-            </div>
+          Quero Site Autônomo (R$ 197) →
+        </a>
+        <a
+          href="#"
+          data-wa-action="hero_297"
+          data-profile="Empresa Subnichada (R$ 297)"
+          class="inline-flex items-center justify-center rounded-xl bg-sky-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-sky-300"
+        >
+          Quero Site Empresa (R$ 297) →
+        </a>
+        <a
+          href="#origem"
+          class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-[#172033] px-5 py-3 text-sm font-semibold text-white transition hover:border-sky-400/50"
+        >
+          Testar Origem &amp; UTMs
+        </a>
+      </div>
 
-            <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div class="rounded border border-[var(--line)] p-6">
-                <div class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)] mb-2">
-                  POR QUE DESTRAVA AGORA
-                </div>
-                <p id="prof-why" class="text-base text-[var(--muted)]">
-                  Sem site próprio, quem pesquisa seu nome ou recebe seu contato não encontra uma base organizada para decidir e falar com você.
-                </p>
-              </div>
-
-              <div class="rounded border border-[var(--line)] p-6">
-                <div class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)] mb-2">
-                  COMO ENTREGAMOS
-                </div>
-                <p id="prof-how" class="text-base text-[var(--muted)]">
-                  Montamos o site com suas informações, foco direto na sua atuação e botão CTA pronto para o WhatsApp — ou adaptamos o estilo que você mostrar.
-                </p>
-              </div>
-
-              <div id="bloco-agendamento-cta" tabindex="-1" class="md:col-span-2 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[var(--line)]">
-                <div>
-                  <span class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)] block">
-                    WHATSAPP DIRETO • (69) 98108-7781
-                  </span>
-                  <span class="text-sm text-[var(--muted)]">
-                    Envia o perfil escolhido + código <strong class="text-[var(--ink)]">SYN-XXXX</strong> + UTMs da visita.
-                  </span>
-                </div>
-
-                <a
-                  id="btn-perfil-whatsapp"
-                  href="https://wa.me/5569981087781"
-                  data-wa-route="perfil_ativo"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-exec shrink-0"
-                >
-                  <span id="btn-perfil-whatsapp-label">WhatsApp • Autônomo (R$ 197)</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </a>
-              </div>
-            </div>
-          </div>
+      <!-- Faixa ao vivo mostrando Código da Sessão, Tipo de Origem, Origem / UTMs e Referrer -->
+      <div class="grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-[#0b0f18] p-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-xl border border-white/5 bg-[#131b2c] p-3">
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Código da Sessão</span>
+          <strong id="hero-code" class="mt-1 block font-mono text-sm font-bold text-sky-300">SYN-0000</strong>
+        </div>
+        <div class="rounded-xl border border-white/5 bg-[#131b2c] p-3">
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Tipo de Origem</span>
+          <strong id="hero-channel" class="mt-1 block text-sm font-bold text-emerald-300">Acesso Direto</strong>
+        </div>
+        <div class="rounded-xl border border-white/5 bg-[#131b2c] p-3">
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Origem / UTMs</span>
+          <strong id="hero-origin" class="mt-1 block break-words font-mono text-xs font-semibold text-white">direto</strong>
+        </div>
+        <div class="rounded-xl border border-white/5 bg-[#131b2c] p-3">
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Referrer</span>
+          <strong id="hero-referrer" class="mt-1 block break-words font-mono text-xs font-semibold text-slate-200">sem referrer</strong>
         </div>
       </div>
     </section>
 
-    <section id="fechamento" class="t3 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
-      <div class="wrap">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div class="lg:col-span-7">
-            <p class="eyebrow">FRENTE DE CAIXA • R$ 197 AUTÔNOMO / R$ 297 EMPRESA</p>
-            <h2 class="font-editorial text-3xl sm:text-5xl leading-tight mb-5">
-              Coloque o site no ar, organize a casa para o tráfego e puxe os contatos no WhatsApp.
-            </h2>
-            <p class="text-lg text-[var(--muted)] mb-8">
-              Escolha o site para autônomo (R$ 197) ou o site subnichado para empresa (R$ 297), mostre a referência visual se quiser um estilo específico e chame direto no WhatsApp para iniciar.
-            </p>
+    <!-- 2. DOIS CARDS COMPARATIVOS: R$ 197 vs. R$ 297 -->
+    <section id="formatos" class="space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Formatos Diretos • Casa Pronta para Escala</span>
+        <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+          Dois formatos objetivos para colocar sua operação no ar.
+        </h2>
+        <p class="max-w-3xl text-sm text-slate-300 sm:text-base">
+          Escolha o formato compatível com o seu momento em Porto Velho, Ariquemes ou Rondônia. Ambos já saem com CTA direto para o WhatsApp e captura de origem.
+        </p>
+      </div>
 
-            <div class="flex flex-wrap items-center gap-4">
-              <a
-                href="https://wa.me/5569981087781"
-                data-wa-route="fechamento_principal"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-exec"
-              >
-                <span>Iniciar no WhatsApp • (69) 98108-7781</span>
-                <span aria-hidden="true">&rarr;</span>
-              </a>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <!-- Card R$ 197 -->
+        <article class="flex flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-[#101622] p-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Opção 01 // Autônomo &amp; Executivo</span>
+              <span class="rounded-lg border border-white/10 bg-[#172033] px-2.5 py-1 text-xs font-medium text-slate-300">
+                Individual
+              </span>
             </div>
+            <div>
+              <h3 class="text-xl font-bold text-white">Site Individual Autônomo &amp; Executivo</h3>
+              <div class="mt-2 text-3xl font-extrabold text-sky-300">R$ 197</div>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-300">
+              <li class="flex items-start gap-2">
+                <span class="font-bold text-emerald-400">•</span>
+                <span><strong>Posicionamento próprio:</strong> saída do improviso de link solto com estrutura clara para apresentar seu trabalho.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-bold text-emerald-400">•</span>
+                <span><strong>Base para tráfego:</strong> página pronta para receber campanhas de tráfego pago sem dispersar o visitante.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-bold text-emerald-400">•</span>
+                <span><strong>Referência visual sob pedido:</strong> adaptamos o layout e estilo de acordo com a referência que você enviar.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-bold text-emerald-400">•</span>
+                <span><strong>CTA no WhatsApp:</strong> botão direto para (69) 98108-7781 enviando o código da sessão e a origem do clique.</span>
+              </li>
+            </ul>
           </div>
 
-          <aside class="lg:col-span-5 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-7">
-            <div class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">
-              RASTREAMENTO ATIVO • VERCEL READY
+          <a
+            href="#"
+            data-wa-action="card_197_autonomo"
+            data-profile="Autônomo & Executivo (R$ 197)"
+            class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
+          >
+            Contratar Site Autônomo (R$ 197) no WhatsApp →
+          </a>
+        </article>
+
+        <!-- Card R$ 297 -->
+        <article class="flex flex-col justify-between gap-6 rounded-2xl border border-sky-400/30 bg-[#101622] p-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Opção 02 // Empresa Subnichada</span>
+              <span class="rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-xs font-semibold text-emerald-300">
+                Subnichado + Tráfego
+              </span>
             </div>
-            <h3 class="text-lg font-bold mb-2">Parâmetros capturados na sessão</h3>
-            <p class="text-sm text-[var(--muted)] mb-4">
-              Cada clique gera código <strong class="text-[var(--ink)]">SYN-XXXX</strong> e preserva UTMs (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `fbclid`, `gclid`, `pos`) no `sessionStorage`.
-            </p>
-            <div class="rounded border border-[var(--line)] bg-[var(--bg)] p-4 text-xs font-mono space-y-1.5 break-all">
-              <div><strong>WhatsApp:</strong> +55 (69) 98108-7781</div>
-              <div><strong>Perfil Selecionado:</strong> <span id="tel-perfil">Autônomo &amp; Executivo (R$ 197)</span></div>
-              <div><strong>Ref. Sessão:</strong> <span id="tel-ref">SYN-0000</span></div>
-              <div><strong>Origem / UTM:</strong> <span id="tel-utm">direto</span></div>
+            <div>
+              <h3 class="text-xl font-bold text-white">Site Subnichado para Empresa</h3>
+              <div class="mt-2 text-3xl font-extrabold text-emerald-300">R$ 297</div>
             </div>
-          </aside>
+            <ul class="space-y-2.5 text-sm text-slate-300">
+              <li class="flex items-start gap-2">
+                <span class="font-bold text-emerald-400">•</span>
+                <span><strong>Subnichagem real:</strong> mensagem direcionada ao nicho e subnicho da empresa para falar a língua de quem procura.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-bold text-emerald-400">•</span>
+                <span><strong>Casa pronta para tráfego pago:</strong> estrutura pensada para converter cliques de anúncio, já que sem tráfego pago não se escala.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-bold text-emerald-400">•</span>
+                <span><strong>Estilo sob referência:</strong> você mostra o visual ou os efeitos que deseja e aplicamos à sua operação.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="font-bold text-emerald-400">•</span>
+                <span><strong>Rastreio completo no WhatsApp:</strong> envia UTMs, click IDs, referrer e perfil escolhido direto no atendimento.</span>
+              </li>
+            </ul>
+          </div>
+
+          <a
+            href="#"
+            data-wa-action="card_297_empresa"
+            data-profile="Empresa Subnichada (R$ 297)"
+            class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
+          >
+            Contratar Site Empresa (R$ 297) no WhatsApp →
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. TRÊS PILARES DE EXECUÇÃO -->
+    <section id="pilares" class="space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Arquitetura Operacional</span>
+        <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+          Três pilares para organizar a casa antes de acelerar.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <article class="rounded-2xl border border-white/10 bg-[#101622] p-6 space-y-3">
+          <span class="inline-block rounded-lg bg-sky-400/15 px-2.5 py-1 text-xs font-bold text-sky-300">
+            PILAR 01
+          </span>
+          <h3 class="text-lg font-bold text-white">Tráfego Pago &amp; Subnichagem</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            Sem tráfego pago não se escala, mas tráfego sem casa organizada desperdiça verba. A subnichagem alinha a oferta ao público certo e leva o contato direto para o WhatsApp.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-white/10 bg-[#101622] p-6 space-y-3">
+          <span class="inline-block rounded-lg bg-emerald-400/15 px-2.5 py-1 text-xs font-bold text-emerald-300">
+            PILAR 02
+          </span>
+          <h3 class="text-lg font-bold text-white">Referência Visual / Estilo Próprio</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            Adapta layout, blocos e efeitos visuais sob pedido. Você aponta a referência que curtiu e estruturamos a página com seus serviços, provas e número de WhatsApp.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-white/10 bg-[#101622] p-6 space-y-3">
+          <span class="inline-block rounded-lg bg-amber-400/15 px-2.5 py-1 text-xs font-bold text-amber-300">
+            PILAR 03
+          </span>
+          <h3 class="text-lg font-bold text-white">Frente Ágil &amp; Mesas Complexas</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            Execução rápida para colocar páginas ativas e gerar caixa em Rondônia, mantendo estrutura pronta para evoluir em funis, triagem automatizada e operações maiores.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. SELETOR INTERATIVO DE 6 PERFIS -->
+    <section id="perfis" class="space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Seletor Interativo • 6 Perfis</span>
+        <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+          Selecione o perfil para atualizar o reforço, a rota e o WhatsApp.
+        </h2>
+        <p class="max-w-3xl text-sm text-slate-300 sm:text-base">
+          Ao tocar em qualquer um dos 6 perfis abaixo, o bloco de reforço, a rota de conversão e os links de WhatsApp (69) 98108-7781 são atualizados na hora.
+        </p>
+      </div>
+
+      <div id="profiles-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+      <!-- Caixa dinâmica de reforço do perfil selecionado -->
+      <div class="rounded-2xl border border-sky-400/35 bg-[#121a2b] p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="reinforce-badge" class="text-xs font-bold uppercase tracking-wider text-sky-300"></span>
+          <span id="reinforce-price" class="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-bold text-emerald-300"></span>
         </div>
+
+        <div class="space-y-2">
+          <h3 id="reinforce-title" class="text-xl font-bold text-white"></h3>
+          <p id="reinforce-copy" class="text-sm leading-relaxed text-slate-300 sm:text-base"></p>
+        </div>
+
+        <div class="rounded-xl border border-white/10 bg-[#0b0f18] px-4 py-3 text-xs sm:text-sm text-slate-200">
+          <span class="font-bold text-sky-300">Rota de conversão:</span>
+          <span id="reinforce-route" class="ml-1"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            id="reinforce-wa-link"
+            href="#"
+            data-wa-action="seletor_perfil"
+            class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
+          >
+            Chamar no WhatsApp (69) 98108-7781 →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PAINEL COMPLETO DE RASTREAMENTO DE ORIGEM -->
+    <section id="origem" class="space-y-6 rounded-2xl border border-white/10 bg-[#101622] p-5 sm:p-8">
+      <div class="space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Rastreamento de Origem • UTMs, Click IDs &amp; Referrer</span>
+        <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+          Diagnóstico completo da origem de cada visita.
+        </h2>
+        <p class="max-w-3xl text-sm text-slate-300 sm:text-base">
+          Captura parâmetros da URL, <code class="text-sky-300">document.referrer</code>, classifica automaticamente o canal, monta a prévia exata da mensagem do WhatsApp e permite simular cenários de teste aqui mesmo.
+        </p>
+      </div>
+
+      <!-- Grade de parâmetros e métricas capturadas -->
+      <div id="tracker-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
+
+      <!-- Simulador interativo de parâmetros para testar origem no preview/navegador -->
+      <div class="space-y-4 rounded-2xl border border-white/10 bg-[#0b0f18] p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-sky-300">Simulador Rápido de Origem (Teste na Hora)</h3>
+            <p class="text-xs text-slate-400">
+              Aplique um cenário pronto ou preencha campos específicos para ver a classificação e o texto do WhatsApp mudarem ao vivo.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-preset="meta_ads"
+              class="rounded-lg border border-sky-400/35 bg-sky-400/15 px-3 py-1.5 text-xs font-semibold text-sky-200 transition hover:bg-sky-400/25"
+            >
+              Simular Meta Ads (CPC)
+            </button>
+            <button
+              type="button"
+              data-preset="google_ads"
+              class="rounded-lg border border-emerald-400/35 bg-emerald-400/15 px-3 py-1.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-400/25"
+            >
+              Simular Google Ads (GCLID)
+            </button>
+            <button
+              type="button"
+              data-preset="parceiro_pv"
+              class="rounded-lg border border-amber-400/35 bg-amber-400/15 px-3 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-400/25"
+            >
+              Simular Indicação / Ref
+            </button>
+            <button
+              type="button"
+              data-preset="organico_ig"
+              class="rounded-lg border border-white/15 bg-[#161f33] px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-white/30"
+            >
+              Simular Instagram Orgânico
+            </button>
+          </div>
+        </div>
+
+        <form id="sim-form" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <label class="space-y-1 text-xs text-slate-300">
+            <span>utm_source</span>
+            <input id="in-utm_source" type="text" placeholder="ex: facebook" class="w-full rounded-xl border border-white/10 bg-[#131b2c] px-3 py-2 font-mono text-xs text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
+          </label>
+          <label class="space-y-1 text-xs text-slate-300">
+            <span>utm_medium</span>
+            <input id="in-utm_medium" type="text" placeholder="ex: cpc" class="w-full rounded-xl border border-white/10 bg-[#131b2c] px-3 py-2 font-mono text-xs text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
+          </label>
+          <label class="space-y-1 text-xs text-slate-300">
+            <span>utm_campaign</span>
+            <input id="in-utm_campaign" type="text" placeholder="ex: pv_subnicho_297" class="w-full rounded-xl border border-white/10 bg-[#131b2c] px-3 py-2 font-mono text-xs text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
+          </label>
+          <label class="space-y-1 text-xs text-slate-300">
+            <span>utm_content</span>
+            <input id="in-utm_content" type="text" placeholder="ex: carrossel_02" class="w-full rounded-xl border border-white/10 bg-[#131b2c] px-3 py-2 font-mono text-xs text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
+          </label>
+          <label class="space-y-1 text-xs text-slate-300">
+            <span>utm_term / utm_id</span>
+            <input id="in-utm_term" type="text" placeholder="ex: termo_local" class="w-full rounded-xl border border-white/10 bg-[#131b2c] px-3 py-2 font-mono text-xs text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
+          </label>
+          <label class="space-y-1 text-xs text-slate-300">
+            <span>utm_placement / adset / ad</span>
+            <input id="in-utm_adset" type="text" placeholder="ex: conj_rondonia" class="w-full rounded-xl border border-white/10 bg-[#131b2c] px-3 py-2 font-mono text-xs text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
+          </label>
+          <label class="space-y-1 text-xs text-slate-300">
+            <span>Click ID (fbclid / gclid / ttclid)</span>
+            <input id="in-fbclid" type="text" placeholder="ex: fbclid_ro_901" class="w-full rounded-xl border border-white/10 bg-[#131b2c] px-3 py-2 font-mono text-xs text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
+          </label>
+          <label class="space-y-1 text-xs text-slate-300">
+            <span>ref / pos / referrer simulado</span>
+            <input id="in-ref" type="text" placeholder="ex: parceiro_pvh" class="w-full rounded-xl border border-white/10 bg-[#131b2c] px-3 py-2 font-mono text-xs text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
+          </label>
+
+          <div class="flex flex-wrap items-center gap-2 sm:col-span-2 lg:col-span-4">
+            <button
+              type="submit"
+              class="rounded-xl bg-sky-400 px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-sky-300"
+            >
+              Aplicar Parâmetros de Teste
+            </button>
+            <button
+              type="button"
+              id="btn-clear-params"
+              class="rounded-xl border border-white/15 bg-[#161f33] px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-white/30"
+            >
+              Limpar Parâmetros
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Prévia exata da mensagem que será enviada ao WhatsApp -->
+      <div class="space-y-2">
+        <span class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+          Prévia Exata da Mensagem do WhatsApp
+        </span>
+        <pre id="wa-preview" class="overflow-x-auto rounded-2xl border border-dashed border-white/20 bg-[#07090e] p-4 text-xs leading-relaxed text-sky-100"></pre>
+      </div>
+
+      <!-- Ações finais de envio, cópia de JSON e nova sessão -->
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href="#"
+          data-wa-action="painel_origem_enviar"
+          class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
+        >
+          Enviar Origem no WhatsApp (69) 98108-7781 →
+        </a>
+
+        <button
+          type="button"
+          id="btn-copy-json"
+          class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-[#172033] px-4 py-3 text-xs font-bold text-white transition hover:border-sky-400/50 sm:text-sm"
+        >
+          Copiar JSON de Origem
+        </button>
+
+        <button
+          type="button"
+          id="btn-new-session"
+          class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-[#172033] px-4 py-3 text-xs font-bold text-white transition hover:border-amber-400/50 sm:text-sm"
+        >
+          Gerar Nova Sessão
+        </button>
+
+        <span id="status-feedback" role="status" aria-live="polite" class="text-xs font-semibold text-emerald-400"></span>
       </div>
     </section>
   </main>
 
-  <footer class="t3 py-8" data-tone>
-    <div class="wrap flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-[var(--muted)]">
+  <!-- Rodapé -->
+  <footer class="border-t border-white/10 bg-[#070a10] py-8 text-sm text-slate-400">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
       <div>
-        <strong class="text-[var(--ink)] tracking-wider uppercase">SITES // RO</strong> · Autônomo R$ 197 · Empresa R$ 297 · Rondônia
+        <strong class="text-white">SITES // RO</strong> · R$ 197 Autônomos · R$ 297 Empresas · Porto Velho, Ariquemes &amp; Rondônia
       </div>
-      <div class="flex flex-wrap items-center gap-4">
+      <div class="flex flex-wrap items-center gap-3">
         <a
-          href="https://wa.me/5569981087781"
-          data-wa-route="footer_link"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="font-semibold text-[var(--ink)] underline"
+          href="#"
+          data-wa-action="footer_cta"
+          class="rounded-xl border border-white/15 bg-[#121928] px-3.5 py-2 text-xs font-semibold text-white transition hover:border-emerald-400/50"
         >
           WhatsApp (69) 98108-7781
         </a>
-        <span>&copy; <span id="ano-corrente">2026</span></span>
+        <span class="text-xs text-slate-500">© 2026</span>
       </div>
     </div>
   </footer>
 
   <script>
     (function () {
-      'use strict';
+      const WHATSAPP_NUMBER = "5569981087781";
+      const STORAGE_KEY = "sites_ro_origin_tracker_v3";
 
-      var WHATSAPP_NUMBER = '5569981087781';
-      var TRACKING_KEYS = [
-        'utm_source',
-        'utm_medium',
-        'utm_campaign',
-        'utm_content',
-        'utm_term',
-        'fbclid',
-        'gclid',
-        'pos'
+      const TRACKED_KEYS = [
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_term",
+        "utm_content",
+        "utm_id",
+        "utm_placement",
+        "utm_adset",
+        "utm_ad",
+        "fbclid",
+        "gclid",
+        "ttclid",
+        "msclkid",
+        "ref",
+        "pos"
       ];
 
-      var anoEl = document.getElementById('ano-corrente');
-      if (anoEl) {
-        anoEl.textContent = String(new Date().getFullYear());
-      }
-
-      var PROFILES = {
-        autonomo: {
-          tabId: 'tab-prof-01',
-          code: 'PERFIL 01 // AUTÔNOMO & EXECUTIVO • R$ 197',
-          title: 'Autônomo & Executivo',
-          telemetryLabel: 'Autônomo & Executivo (R$ 197)',
-          summary: 'Página própria por R$ 197 para autônomos e executivos apresentarem o serviço com clareza e puxarem o contato direto para o WhatsApp.',
-          reinforcement: 'Reforço: sair do improviso de rede social ou link solto coloca você com apresentação própria e botão direto no WhatsApp.',
-          why: 'Quem pesquisa seu nome, recebe indicação ou clica num link precisa encontrar clareza imediata e caminho rápido para falar com você.',
-          how: 'Estruturamos a página com suas informações, proposta clara e CTA direto para o WhatsApp — ou adaptamos o estilo que você indicar.',
-          route: 'Site R$ 197 → Leitura Clara → Botão CTA → WhatsApp (69) 98108-7781',
-          ctaText: 'WhatsApp • Autônomo (R$ 197)',
-          message: 'Olá, vi a página de sites e quero o Site para Autônomo / Executivo (R$ 197) com botão CTA direto no WhatsApp.'
+      const PROFILES = [
+        {
+          id: "autonomo-197",
+          badge: "PERFIL 01 // AUTÔNOMO & EXECUTIVO",
+          priceLabel: "R$ 197",
+          title: "Autônomo & Executivo (R$ 197)",
+          shortDesc: "Página própria, autoridade direta e CTA no WhatsApp.",
+          profileValue: "Autônomo & Executivo (R$ 197)",
+          copy: "Página individual para profissionais autônomos e executivos apresentarem seu trabalho com clareza, estruturarem a base para tráfego e puxarem o contato direto no WhatsApp.",
+          route: "Link / Anúncio → Página Individual (R$ 197) → CTA → WhatsApp (69) 98108-7781"
         },
-        empresa_subnichada: {
-          tabId: 'tab-prof-02',
-          code: 'PERFIL 02 // EMPRESA SUBNICHADA • R$ 297',
-          title: 'Empresa Subnichada',
-          telemetryLabel: 'Empresa Subnichada (R$ 297)',
-          summary: 'Site subnichado por R$ 297 com estrutura organizada para receber tráfego pago e direcionar o contato para o WhatsApp.',
-          reinforcement: 'Reforço: colocar tráfego pago em cima de estrutura subnichada evita jogar dinheiro fora com página genérica e organiza a entrada no WhatsApp.',
-          why: 'Quando a página fala direto do subnicho da empresa, o visitante entende rápido o que você faz e clica no WhatsApp com mais contexto.',
-          how: 'Montamos o site subnichado com foco na sua operação, preparado para receber tráfego e com CTA direto para o WhatsApp.',
-          route: 'Site R$ 297 → Subnicho Alinhado → Tráfego Pago → WhatsApp',
-          ctaText: 'WhatsApp • Empresa (R$ 297)',
-          message: 'Olá, vi a página de sites e quero o Site Subnichado para Empresa (R$ 297) pronto para tráfego pago e CTA no WhatsApp.'
+        {
+          id: "empresa-297",
+          badge: "PERFIL 02 // EMPRESA SUBNICHADA",
+          priceLabel: "R$ 297",
+          title: "Empresa Subnichada (R$ 297)",
+          shortDesc: "Subnichagem, casa pronta para tráfego pago e WhatsApp.",
+          profileValue: "Empresa Subnichada (R$ 297)",
+          copy: "Site subnichado para empresas em Porto Velho, Ariquemes e Rondônia organizarem a proposta ao público certo antes de acelerar o tráfego pago, porque sem tráfego pago não se escala.",
+          route: "Tráfego Pago → Página Subnichada (R$ 297) → Qualificação → WhatsApp (69) 98108-7781"
         },
-        referencia_visual: {
-          tabId: 'tab-prof-03',
-          code: 'PERFIL 03 // REFERÊNCIA VISUAL / ESTILO PRÓPRIO',
-          title: 'Referência Visual / Estilo Próprio',
-          telemetryLabel: 'Referência Visual / Estilo Próprio',
-          summary: 'Mostra o site ou o estilo visual que você quer — inclusive se gostar de mais detalhes ou "firula" — e colocamos suas informações e número.',
-          reinforcement: 'Reforço: você não precisa adivinhar layout no escuro. Se já viu um site que curtiu, manda a referência e adaptamos com seus dados e seu WhatsApp.',
-          why: 'Cada pessoa ou negócio tem um gosto visual; mostrar uma referência acelera a decisão e deixa a página com a cara exata do que você quer.',
-          how: 'Você envia o exemplo ou estilo desejado (R$ 197 autônomo / R$ 297 empresa), nós adaptamos com seus textos, serviços e número de WhatsApp.',
-          route: 'Referência do Cliente → Adaptação Visual → Dados & Número → WhatsApp',
-          ctaText: 'WhatsApp • Mostrar Referência',
-          message: 'Olá, vi a página de sites e quero mostrar uma referência visual para adaptar com minhas informações e meu número no WhatsApp.'
+        {
+          id: "referencia-estilo",
+          badge: "PERFIL 03 // REFERÊNCIA VISUAL / ESTILO",
+          priceLabel: "Sob Referência",
+          title: "Referência Visual / Estilo",
+          shortDesc: "Adapta layout, blocos e efeitos conforme sua referência.",
+          profileValue: "Referência Visual / Estilo",
+          copy: "Você mostra o estilo visual, o layout ou os efeitos que curtiu e nós adaptamos com a sua oferta, seu texto, seu número e o rastreamento completo da origem.",
+          route: "Referência Enviada → Adaptação Visual → Tráfego Pago → WhatsApp (69) 98108-7781"
         },
-        clinicas_saude: {
-          tabId: 'tab-prof-04',
-          code: 'PERFIL 04 // CLÍNICAS, ODONTO & ESTÉTICA • R$ 297',
-          title: 'Clínicas, Odonto & Estética',
-          telemetryLabel: 'Clínicas, Odonto & Estética (R$ 297)',
-          summary: 'Site subnichado por R$ 297 para clínicas, odontologia e estética organizarem a apresentação e puxarem agendamentos no WhatsApp.',
-          reinforcement: 'Reforço: quem busca atendimento ou procedimento na região quer clareza rápida e caminho direto para falar no WhatsApp sem atrito.',
-          why: 'Página genérica mistura serviços e deixa o visitante sem direção; site subnichado organiza os serviços e direciona ao WhatsApp.',
-          how: 'Estruturamos a página por especialidade/serviço da clínica, pronta para receber tráfego local e botão direto para o WhatsApp.',
-          route: 'Busca Local → Subnicho da Clínica → Botão CTA → WhatsApp',
-          ctaText: 'WhatsApp • Clínica / Saúde (R$ 297)',
-          message: 'Olá, vi a página de sites e quero o Site Subnichado (R$ 297) para Clínica / Odonto / Estética com CTA no WhatsApp.'
+        {
+          id: "clinicas-odonto-estetica",
+          badge: "PERFIL 04 // CLÍNICAS, ODONTO & ESTÉTICA",
+          priceLabel: "R$ 297",
+          title: "Clínicas, Odonto & Estética (R$ 297)",
+          shortDesc: "Apresentação subnichada e agendamento direto no WhatsApp.",
+          profileValue: "Clínicas, Odonto & Estética (R$ 297)",
+          copy: "Estrutura direcionada para clínicas, odontologia e estética em Rondônia apresentarem procedimentos, alinharem a expectativa da procura e levarem o paciente ao WhatsApp.",
+          route: "Busca / Anúncio Local → Subnicho Clínicas & Estética → WhatsApp (69) 98108-7781"
         },
-        imoveis_veiculos: {
-          tabId: 'tab-prof-05',
-          code: 'PERFIL 05 // IMOBILIÁRIAS, VEÍCULOS & OBRAS • R$ 297',
-          title: 'Imobiliárias, Veículos & Obras',
-          telemetryLabel: 'Imobiliárias, Veículos & Obras (R$ 297)',
-          summary: 'Site subnichado por R$ 297 para imobiliárias, garagens/veículos e construção/serviços captarem busca e direcionarem ao WhatsApp.',
-          reinforcement: 'Reforço: na região, quem procura imóvel, veículo ou serviço quer resposta objetiva e canal direto no WhatsApp para avançar.',
-          why: 'Ter uma página subnichada dá base para campanhas e buscas locais em vez de depender só de postagens soltas.',
-          how: 'Criamos a estrutura alinhada ao seu nicho, com CTA direto no WhatsApp e opção de adaptar o visual que você preferir.',
-          route: 'Busca na Região → Funil do Nicho → Botão CTA → WhatsApp',
-          ctaText: 'WhatsApp • Imóveis / Veículos / Obras (R$ 297)',
-          message: 'Olá, vi a página de sites e quero o Site Subnichado (R$ 297) para Imobiliária / Veículos / Obras com CTA no WhatsApp.'
+        {
+          id: "imobiliarias-veiculos-obras",
+          badge: "PERFIL 05 // IMOBILIÁRIAS, VEÍCULOS & OBRAS",
+          priceLabel: "R$ 297",
+          title: "Imobiliárias, Veículos & Obras (R$ 297)",
+          shortDesc: "Oferta segmentada para giro e negociação no WhatsApp.",
+          profileValue: "Imobiliárias, Veículos & Obras (R$ 297)",
+          copy: "Página subnichada para operações imobiliárias, veículos e obras estruturarem o destino do tráfego pago e direcionarem interessados qualificados para o WhatsApp.",
+          route: "Campanha / Busca → Linha de Oferta Segmentada → WhatsApp (69) 98108-7781"
         },
-        comercio_servicos: {
-          tabId: 'tab-prof-06',
-          code: 'PERFIL 06 // COMÉRCIO & SERVIÇOS LOCAIS • R$ 297',
-          title: 'Comércio & Serviços Locais',
-          telemetryLabel: 'Comércio & Serviços Locais (R$ 297)',
-          summary: 'Site por R$ 297 para negócios locais levantarem caixa, organizarem a casa para tráfego e abrirem conversa direta no WhatsApp.',
-          reinforcement: 'Reforço: aproveitar o ritmo de fim de ano com site subnichado e CTA direto no WhatsApp ajuda a girar contato e preparar a base.',
-          why: 'Comércio e serviços locais ganham clareza e presença quando o visitante encontra uma página objetiva com botão direto para chamar.',
-          how: 'Entregamos o site pronto com seus dados, subnichagem clara e botão direto para o WhatsApp — ou replicando a referência que você enviar.',
-          route: 'Oferta Local → Página Subnichada → Botão CTA → WhatsApp',
-          ctaText: 'WhatsApp • Comércio / Serviços (R$ 297)',
-          message: 'Olá, vi a página de sites e quero o Site Subnichado (R$ 297) para Comércio / Serviços Locais com CTA no WhatsApp.'
+        {
+          id: "comercio-servicos-locais",
+          badge: "PERFIL 06 // COMÉRCIO & SERVIÇOS LOCAIS",
+          priceLabel: "R$ 297",
+          title: "Comércio & Serviços Locais (R$ 297)",
+          shortDesc: "Casa arrumada para tráfego pago e giro de atendimento.",
+          profileValue: "Comércio & Serviços Locais (R$ 297)",
+          copy: "Base pronta para comércios e prestadores de serviço em Porto Velho e região receberem tráfego pago com mensagem clara e chamada direta no WhatsApp.",
+          route: "Tráfego Local → Página do Negócio → WhatsApp (69) 98108-7781"
         }
-      };
+      ];
 
-      var activeProfileKey = 'autonomo';
-
-      function readSession(key) {
-        try {
-          return sessionStorage.getItem(key) || '';
-        } catch (e) {
-          return '';
-        }
-      }
-
-      function writeSession(key, val) {
-        try {
-          sessionStorage.setItem(key, val);
-        } catch (e) {}
-      }
-
-      function generateSynCode() {
-        var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-        var code = '';
-        for (var i = 0; i < 4; i++) {
+      function generateSessionCode() {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let code = "SYN-";
+        for (let i = 0; i < 4; i++) {
           code += chars.charAt(Math.floor(Math.random() * chars.length));
         }
-        return 'SYN-' + code;
+        return code;
       }
 
-      var searchParams = null;
-      try {
-        searchParams = new URLSearchParams(window.location.search);
-      } catch (e) {
-        searchParams = null;
-      }
-
-      var utmStore = {};
-      TRACKING_KEYS.forEach(function (key) {
-        var val = searchParams ? (searchParams.get(key) || '').trim() : '';
-        if (val) {
-          utmStore[key] = val;
-          writeSession('webro_' + key, val);
-        } else {
-          var saved = readSession('webro_' + key);
-          if (saved) {
-            utmStore[key] = saved;
-          }
+      function extractHostname(rawUrl) {
+        if (!rawUrl || rawUrl === "direto" || rawUrl === "sem referrer") {
+          return "sem referrer";
         }
-      });
-
-      var sessionRef = readSession('webro_session_ref');
-      if (!sessionRef) {
-        sessionRef = generateSynCode();
-        writeSession('webro_session_ref', sessionRef);
+        try {
+          return new URL(rawUrl).hostname.replace(/^www\./, "");
+        } catch (_) {
+          return String(rawUrl).slice(0, 72);
+        }
       }
 
-      function formatOriginString() {
-        var parts = [];
-        TRACKING_KEYS.forEach(function (key) {
-          if (utmStore[key]) {
-            parts.push(key + ':' + utmStore[key]);
+      function readUrlParams() {
+        const paramsObj = {};
+        try {
+          const sp = new URLSearchParams(window.location.search);
+          TRACKED_KEYS.forEach((key) => {
+            const val = (sp.get(key) || "").trim();
+            if (val) paramsObj[key] = val;
+          });
+        } catch (_) {}
+        return paramsObj;
+      }
+
+      function classifyChannel(params, referrerHost, simulatedReferrer) {
+        const medium = (params.utm_medium || "").toLowerCase();
+        const source = (params.utm_source || "").toLowerCase();
+        const refText = (simulatedReferrer || referrerHost || "").toLowerCase();
+
+        const hasClickId = Boolean(
+          params.fbclid || params.gclid || params.ttclid || params.msclkid
+        );
+        const isPaidMedium = /(cpc|ppc|paid|pago|midia_paga|ads|sponsored|cpm)/.test(medium);
+
+        if (hasClickId || isPaidMedium) {
+          return "Tráfego Pago";
+        }
+        if (params.ref) {
+          return "Indicação / Parceiro";
+        }
+
+        const combined = `${source} ${refText}`;
+        if (/(instagram|facebook|fb\.|l\.instagram|lm\.facebook|linkedin|tiktok|youtube|youtu\.be|whatsapp|t\.co)/.test(combined)) {
+          return "Rede Social";
+        }
+        if (/(google|bing|yahoo|duckduckgo|search)/.test(combined)) {
+          return "Busca Orgânica";
+        }
+
+        const ownHost = (window.location.hostname || "").replace(/^www\./, "");
+        if (refText && refText !== "sem referrer" && refText !== "direto" && refText !== ownHost) {
+          return "Site Externo";
+        }
+
+        return "Acesso Direto";
+      }
+
+      function formatOriginSummary(params, referrerHost, channel, simulatedReferrer) {
+        const parts = [];
+        TRACKED_KEYS.forEach((key) => {
+          if (params[key]) {
+            parts.push(`${key}=${params[key]}`);
           }
         });
-        return parts.length > 0 ? parts.join(' | ') : 'direto';
+
+        if (parts.length > 0) {
+          return parts.join(" | ");
+        }
+
+        const activeRef = simulatedReferrer || (referrerHost !== "sem referrer" ? referrerHost : "");
+        if (activeRef) {
+          return `${channel}: ${activeRef}`;
+        }
+
+        return "direto";
       }
 
-      function buildTrackedUrl(profileKey, routeKey) {
-        var clickRef = generateSynCode();
-        var prof = PROFILES[profileKey] || PROFILES.autonomo;
-        var originText = formatOriginString();
+      function loadState(forceNewSession) {
+        let saved = null;
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY) || window.sessionStorage.getItem(STORAGE_KEY);
+          if (raw) saved = JSON.parse(raw);
+        } catch (_) {
+          saved = null;
+        }
 
-        var customByRoute = {
-          oferta_autonomo_197: 'Olá, vi a oferta de Site para Autônomo / Executivo por R$ 197 e quero iniciar no WhatsApp.',
-          oferta_empresa_297: 'Olá, vi a oferta de Site Subnichado para Empresa por R$ 297 pronto para tráfego pago e quero iniciar no WhatsApp.',
-          header_direto: 'Olá, vim pela página de sites (R$ 197 Autônomo / R$ 297 Empresa) e quero falar no WhatsApp.',
-          fechamento_principal: 'Olá, quero avançar com meu site (' + prof.telemetryLabel + ') pelo WhatsApp.',
-          footer_link: 'Olá, vim pela página de sites e quero atendimento pelo WhatsApp.'
+        const urlParams = readUrlParams();
+        const rawRef = (!forceNewSession && saved && saved.referrerRaw)
+          ? saved.referrerRaw
+          : (document.referrer || "sem referrer");
+        const simRef = (!forceNewSession && saved && saved.simulatedReferrer) ? saved.simulatedReferrer : "";
+        const refHost = extractHostname(simRef || rawRef);
+
+        const mergedParams = Object.assign({}, (!forceNewSession && saved && saved.params) || {}, urlParams);
+        const channel = classifyChannel(mergedParams, refHost, simRef);
+        const originSummary = formatOriginSummary(mergedParams, refHost, channel, simRef);
+
+        const nextState = {
+          code: (!forceNewSession && saved && saved.code) ? saved.code : generateSessionCode(),
+          firstVisitAt: (!forceNewSession && saved && saved.firstVisitAt) ? saved.firstVisitAt : new Date().toISOString(),
+          landingUrl: (!forceNewSession && saved && saved.landingUrl) ? saved.landingUrl : (window.location.href || "sites-ro-rastreamento.html"),
+          referrerRaw: rawRef,
+          simulatedReferrer: simRef,
+          referrerHost: refHost,
+          channel,
+          originSummary,
+          params: mergedParams,
+          selectedProfileId: (!forceNewSession && saved && saved.selectedProfileId) ? saved.selectedProfileId : PROFILES[1].id,
+          interactions: (!forceNewSession && saved && typeof saved.interactions === "number") ? saved.interactions : 0
         };
 
-        var mainText = customByRoute[routeKey] || prof.message;
-        var metaText = '[Perfil: ' + prof.telemetryLabel + ' | Rota: ' + routeKey + ' | Ref: ' + clickRef + ' | Sessão: ' + sessionRef + ' | Origem: ' + originText + ']';
-
-        return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(mainText + '\n\n' + metaText);
+        saveState(nextState);
+        return nextState;
       }
 
-      function jumpToElementNative(el) {
-        if (!el) return;
+      function recalculateState(st) {
+        const refHost = extractHostname(st.simulatedReferrer || st.referrerRaw);
+        st.referrerHost = refHost;
+        st.channel = classifyChannel(st.params || {}, refHost, st.simulatedReferrer || "");
+        st.originSummary = formatOriginSummary(st.params || {}, refHost, st.channel, st.simulatedReferrer || "");
+        saveState(st);
+      }
+
+      function saveState(st) {
         try {
-          el.focus({ preventScroll: true });
-        } catch (e) {}
-
-        try {
-          el.scrollIntoView({ behavior: 'auto', block: 'nearest' });
-        } catch (e) {}
-
-        var headerEl = document.querySelector('header');
-        var headerOffset = (headerEl ? headerEl.offsetHeight : 84) + 18;
-        var rect = el.getBoundingClientRect();
-        var targetY = Math.max(0, (window.scrollY || window.pageYOffset || 0) + rect.top - headerOffset);
-
-        window.scrollTo(0, targetY);
-        document.documentElement.scrollTop = targetY;
-        document.body.scrollTop = targetY;
+          const serialized = JSON.stringify(st);
+          window.localStorage.setItem(STORAGE_KEY, serialized);
+          window.sessionStorage.setItem(STORAGE_KEY, serialized);
+        } catch (_) {}
       }
 
-      var gridEl = document.getElementById('profiles-grid');
-      var sectorDetailCard = document.getElementById('card-setor-selecionado');
+      function getSelectedProfile(st) {
+        return PROFILES.find((p) => p.id === st.selectedProfileId) || PROFILES[0];
+      }
 
-      function updateSectorDetailCard(profileKey) {
-        if (!gridEl || !sectorDetailCard) return;
-        var cells = [].slice.call(gridEl.querySelectorAll('[data-profile-cell]'));
-        var targetCell = gridEl.querySelector('[data-profile-cell="' + profileKey + '"]');
-        if (targetCell && cells.length > 0) {
-          var rowTop = targetCell.offsetTop;
-          var lastInRow = targetCell;
-          for (var i = 0; i < cells.length; i++) {
-            if (Math.abs(cells[i].offsetTop - rowTop) <= 8) {
-              lastInRow = cells[i];
-            }
-          }
-          if (lastInRow.nextElementSibling !== sectorDetailCard) {
-            lastInRow.insertAdjacentElement('afterend', sectorDetailCard);
-          }
+      function buildWhatsAppMessage(st, customProfile, actionName) {
+        const activeProfile = customProfile || getSelectedProfile(st).profileValue;
+        const p = st.params || {};
+        const lines = [
+          "Olá! Vim pelo SITES // RO (Porto Velho, Ariquemes & Rondônia — casa pronta para tráfego pago e WhatsApp).",
+          `Código da Sessão: ${st.code}`,
+          `Perfil Escolhido: ${activeProfile}`,
+          `Tipo de Origem: ${st.channel}`,
+          `Origem / UTMs: ${st.originSummary}`,
+          `Referrer: ${st.simulatedReferrer ? `${st.simulatedReferrer} (simulado)` : st.referrerRaw}`,
+          `Página de Entrada: ${st.landingUrl}`,
+          `Ação: ${actionName || "clique_whatsapp"}`
+        ];
+
+        const detailParts = [
+          p.utm_source ? `utm_source=${p.utm_source}` : "",
+          p.utm_medium ? `utm_medium=${p.utm_medium}` : "",
+          p.utm_campaign ? `utm_campaign=${p.utm_campaign}` : "",
+          p.utm_term ? `utm_term=${p.utm_term}` : "",
+          p.utm_content ? `utm_content=${p.utm_content}` : "",
+          p.utm_id ? `utm_id=${p.utm_id}` : "",
+          p.utm_placement ? `utm_placement=${p.utm_placement}` : "",
+          p.utm_adset ? `utm_adset=${p.utm_adset}` : "",
+          p.utm_ad ? `utm_ad=${p.utm_ad}` : "",
+          p.fbclid ? `fbclid=${p.fbclid}` : "",
+          p.gclid ? `gclid=${p.gclid}` : "",
+          p.ttclid ? `ttclid=${p.ttclid}` : "",
+          p.msclkid ? `msclkid=${p.msclkid}` : "",
+          p.ref ? `ref=${p.ref}` : "",
+          p.pos ? `pos=${p.pos}` : ""
+        ].filter(Boolean);
+
+        if (detailParts.length > 0) {
+          lines.push(`Parâmetros Detalhados: ${detailParts.join(" | ")}`);
         }
 
-        var prof = PROFILES[profileKey] || PROFILES.autonomo;
-        var waUrl = buildTrackedUrl(profileKey, 'perfil_card_desktop');
-        var originText = formatOriginString();
+        return lines.join("\n");
+      }
 
-        sectorDetailCard.innerHTML =
-          '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">' +
-            '<div class="lg:col-span-8">' +
-              '<div class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-1">' + prof.code + '</div>' +
-              '<h4 class="font-editorial text-2xl sm:text-3xl mb-2">' + prof.title + '</h4>' +
-              '<p class="text-sm sm:text-base text-[var(--muted)] mb-2">' + prof.summary + '</p>' +
-              '<p class="text-sm font-bold text-[var(--ink)] mb-2">' + prof.reinforcement + '</p>' +
-              '<div class="text-xs font-mono text-[var(--accent)] mb-1">' + prof.route + '</div>' +
-              '<div class="text-[11px] font-mono text-[var(--muted)] break-all">Sessão: ' + sessionRef + ' | Origem: ' + originText + '</div>' +
-            '</div>' +
-            '<div class="lg:col-span-4 flex lg:justify-end">' +
-              '<a id="sector-card-wa-cta" href="' + waUrl + '" data-wa-inline-profile="' + profileKey + '" target="_blank" rel="noopener noreferrer" class="btn-exec w-full lg:w-auto">' +
-                '<span>' + prof.ctaText + '</span>' +
-                '<span aria-hidden="true">&rarr;</span>' +
-              '</a>' +
-            '</div>' +
-          '</div>';
+      function buildWhatsAppUrl(st, customProfile, actionName) {
+        const message = buildWhatsAppMessage(st, customProfile, actionName);
+        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      }
 
-        var cardLink = sectorDetailCard.querySelector('[data-wa-inline-profile]');
-        if (cardLink) {
-          cardLink.addEventListener('click', function () {
-            cardLink.setAttribute('href', buildTrackedUrl(profileKey, 'perfil_card_desktop'));
+      let state = loadState(false);
+
+      function syncInputsFromState() {
+        const p = state.params || {};
+        const mapInputs = {
+          "in-utm_source": p.utm_source || "",
+          "in-utm_medium": p.utm_medium || "",
+          "in-utm_campaign": p.utm_campaign || "",
+          "in-utm_content": p.utm_content || "",
+          "in-utm_term": p.utm_term || p.utm_id || "",
+          "in-utm_adset": p.utm_adset || p.utm_placement || p.utm_ad || "",
+          "in-fbclid": p.fbclid || p.gclid || p.ttclid || p.msclkid || "",
+          "in-ref": p.ref || state.simulatedReferrer || ""
+        };
+        Object.keys(mapInputs).forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.value = mapInputs[id];
+        });
+      }
+
+      function renderAll() {
+        const profile = getSelectedProfile(state);
+
+        // Hero faixa ao vivo
+        document.getElementById("hero-code").textContent = state.code;
+        document.getElementById("hero-channel").textContent = state.channel;
+        document.getElementById("hero-origin").textContent = state.originSummary;
+        document.getElementById("hero-referrer").textContent = state.simulatedReferrer
+          ? `${state.simulatedReferrer} (simulado)`
+          : state.referrerHost;
+
+        // Grade dos 6 perfis
+        const gridEl = document.getElementById("profiles-grid");
+        gridEl.innerHTML = "";
+        PROFILES.forEach((item) => {
+          const isActive = item.id === profile.id;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = isActive
+            ? "rounded-2xl border border-sky-400 bg-[#17233a] p-4 text-left transition"
+            : "rounded-2xl border border-white/10 bg-[#101622] p-4 text-left transition hover:border-sky-400/45 hover:bg-[#141d2e]";
+          btn.innerHTML = `
+            <div class="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-sky-300">
+              <span>${item.badge.replace(/^PERFIL\s+\d+\s*\/\/\s*/, "")}</span>
+              <span class="text-emerald-300">${item.priceLabel}</span>
+            </div>
+            <div class="mt-1.5 text-sm font-bold text-white">${item.title}</div>
+            <p class="mt-1 text-xs leading-relaxed text-slate-300">${item.shortDesc}</p>
+          `;
+          btn.addEventListener("click", () => {
+            state.selectedProfileId = item.id;
+            state.interactions += 1;
+            saveState(state);
+            renderAll();
           });
-        }
-      }
+          gridEl.appendChild(btn);
+        });
 
-      function renderMobileDrawer(profileKey) {
-        var drawer = document.querySelector('[data-mobile-drawer="' + profileKey + '"]');
-        var prof = PROFILES[profileKey];
-        if (!drawer || !prof) return;
+        // Reforço do perfil selecionado
+        document.getElementById("reinforce-badge").textContent = profile.badge;
+        document.getElementById("reinforce-price").textContent = profile.priceLabel;
+        document.getElementById("reinforce-title").textContent = profile.title;
+        document.getElementById("reinforce-copy").textContent = profile.copy;
+        document.getElementById("reinforce-route").textContent = profile.route;
 
-        var waUrl = buildTrackedUrl(profileKey, 'perfil_mobile');
-        var originText = formatOriginString();
+        const reinforceBtn = document.getElementById("reinforce-wa-link");
+        reinforceBtn.setAttribute("data-profile", profile.profileValue);
+        reinforceBtn.textContent = `Chamar no WhatsApp • ${profile.title} →`;
 
-        drawer.innerHTML =
-          '<div class="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[var(--accent)] mb-1.5">' + prof.code + '</div>' +
-          '<h4 class="font-editorial text-2xl mb-2">' + prof.title + '</h4>' +
-          '<p class="text-sm font-bold text-[var(--ink)] mb-3">' + prof.reinforcement + '</p>' +
-          '<div class="space-y-2 text-sm text-[var(--muted)] border-t border-[var(--line)] pt-3 mb-4">' +
-            '<p><strong class="text-[var(--ink)]">Por que agora:</strong> ' + prof.why + '</p>' +
-            '<p><strong class="text-[var(--ink)]">Como entregamos:</strong> ' + prof.how + '</p>' +
-            '<p class="font-mono text-xs text-[var(--accent)]">' + prof.route + '</p>' +
-            '<p class="font-mono text-[11px] text-[var(--muted)] break-all">Sessão: ' + sessionRef + ' | Origem: ' + originText + '</p>' +
-          '</div>' +
-          '<a href="' + waUrl + '" data-wa-mobile-profile="' + profileKey + '" data-mobile-wa-cta="true" target="_blank" rel="noopener noreferrer" class="btn-exec w-full">' +
-            '<span>' + prof.ctaText + '</span>' +
-            '<span aria-hidden="true">&rarr;</span>' +
-          '</a>';
+        // Grade de detalhes do rastreamento
+        const p = state.params || {};
+        const utmList = [
+          p.utm_source ? `source=${p.utm_source}` : "",
+          p.utm_medium ? `medium=${p.utm_medium}` : "",
+          p.utm_campaign ? `campaign=${p.utm_campaign}` : "",
+          p.utm_term ? `term=${p.utm_term}` : "",
+          p.utm_content ? `content=${p.utm_content}` : "",
+          p.utm_id ? `id=${p.utm_id}` : "",
+          p.utm_placement ? `placement=${p.utm_placement}` : "",
+          p.utm_adset ? `adset=${p.utm_adset}` : "",
+          p.utm_ad ? `ad=${p.utm_ad}` : ""
+        ].filter(Boolean);
 
-        var mobileLink = drawer.querySelector('[data-wa-mobile-profile]');
-        if (mobileLink) {
-          mobileLink.addEventListener('click', function () {
-            mobileLink.setAttribute('href', buildTrackedUrl(profileKey, 'perfil_mobile'));
-          });
-        }
-      }
+        const clickIdsList = [
+          p.fbclid ? `fbclid=${p.fbclid}` : "",
+          p.gclid ? `gclid=${p.gclid}` : "",
+          p.ttclid ? `ttclid=${p.ttclid}` : "",
+          p.msclkid ? `msclkid=${p.msclkid}` : ""
+        ].filter(Boolean);
 
-      function syncAllMobileDrawers() {
-        Object.keys(PROFILES).forEach(function (key) {
-          renderMobileDrawer(key);
+        const extraFlagsList = [
+          p.ref ? `ref=${p.ref}` : "",
+          p.pos ? `pos=${p.pos}` : ""
+        ].filter(Boolean);
+
+        const trackerCards = [
+          ["Código da Sessão", state.code],
+          ["Canal Classificado", state.channel],
+          ["UTMs Capturadas", utmList.length ? utmList.join(" | ") : "nenhuma UTM"],
+          ["Click IDs", clickIdsList.length ? clickIdsList.join(" | ") : "nenhum click ID"],
+          ["Ref / Pos", extraFlagsList.length ? extraFlagsList.join(" | ") : "sem ref/pos"],
+          ["Referrer", state.simulatedReferrer ? `${state.simulatedReferrer} (simulado)` : state.referrerRaw],
+          ["Perfil Ativo", profile.profileValue],
+          ["Sessão / Cliques", `${new Date(state.firstVisitAt).toLocaleTimeString("pt-BR")} · ${state.interactions} ação(ões)`]
+        ];
+
+        document.getElementById("tracker-grid").innerHTML = trackerCards
+          .map(
+            ([label, val]) => `
+              <div class="rounded-xl border border-white/10 bg-[#0b0f18] p-3">
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">${label}</span>
+                <code class="mt-1 block break-words text-xs text-sky-300">${val}</code>
+              </div>
+            `
+          )
+          .join("");
+
+        // Prévia exata da mensagem
+        document.getElementById("wa-preview").textContent = buildWhatsAppMessage(
+          state,
+          profile.profileValue,
+          "clique_whatsapp"
+        );
+
+        // Atualiza todos os links de WhatsApp
+        document.querySelectorAll("[data-wa-action]").forEach((anchor) => {
+          const actionName = anchor.getAttribute("data-wa-action");
+          const specificProfile = anchor.getAttribute("data-profile") || profile.profileValue;
+          anchor.setAttribute("href", buildWhatsAppUrl(state, specificProfile, actionName));
+          anchor.setAttribute("target", "_blank");
+          anchor.setAttribute("rel", "noopener noreferrer");
         });
       }
 
-      function refreshTelemetryAndLinks() {
-        var prof = PROFILES[activeProfileKey] || PROFILES.autonomo;
-        var elTelPerfil = document.getElementById('tel-perfil');
-        var elTelRef = document.getElementById('tel-ref');
-        var elTelUtm = document.getElementById('tel-utm');
-
-        if (elTelPerfil) elTelPerfil.textContent = prof.telemetryLabel;
-        if (elTelRef) elTelRef.textContent = sessionRef;
-        if (elTelUtm) elTelUtm.textContent = formatOriginString();
-
-        document.querySelectorAll('[data-wa-route]').forEach(function (btn) {
-          var route = btn.getAttribute('data-wa-route') || 'fechamento_principal';
-          btn.setAttribute('href', buildTrackedUrl(activeProfileKey, route));
-        });
-
-        syncAllMobileDrawers();
-        updateSectorDetailCard(activeProfileKey);
-      }
-
-      var profileButtons = document.querySelectorAll('[data-profile-key]');
-      var scheduleJumpButtons = document.querySelectorAll('[data-agendar-scroll]');
-      var desktopPanel = document.getElementById('painel-perfil-ativo');
-      var agendamentoCta = document.getElementById('bloco-agendamento-cta');
-      var elCode = document.getElementById('prof-code');
-      var elTitle = document.getElementById('prof-title');
-      var elSummary = document.getElementById('prof-summary');
-      var elReinforcement = document.getElementById('prof-reinforcement');
-      var elWhy = document.getElementById('prof-why');
-      var elHow = document.getElementById('prof-how');
-      var elRoute = document.getElementById('prof-route');
-      var elBtnLabel = document.getElementById('btn-perfil-whatsapp-label');
-
-      function rollToProfileInfo(profileKey, mode) {
-        var isMobile = window.innerWidth < 1024;
-        if (isMobile) {
-          var activeDrawer = document.querySelector('[data-mobile-drawer="' + profileKey + '"]');
-          if (mode === 'whatsapp' && activeDrawer) {
-            var mobileCta = activeDrawer.querySelector('[data-mobile-wa-cta]');
-            if (mobileCta) {
-              jumpToElementNative(mobileCta);
-              return;
-            }
-          }
-          if (activeDrawer) {
-            jumpToElementNative(activeDrawer);
-          }
-          return;
-        }
-
-        if (mode === 'whatsapp') {
-          var cardCta = document.getElementById('sector-card-wa-cta');
-          if (cardCta) {
-            jumpToElementNative(cardCta);
-            return;
-          }
-          if (agendamentoCta) {
-            jumpToElementNative(agendamentoCta);
-            return;
-          }
-        }
-
-        if (sectorDetailCard) {
-          jumpToElementNative(sectorDetailCard);
-        } else if (desktopPanel) {
-          jumpToElementNative(desktopPanel);
-        }
-      }
-
-      function selectProfile(profileKey, shouldScroll, scrollMode) {
-        var prof = PROFILES[profileKey];
-        if (!prof) return;
-        activeProfileKey = profileKey;
-        var mode = scrollMode || 'panel';
-
-        profileButtons.forEach(function (btn) {
-          var key = btn.getAttribute('data-profile-key');
-          var isSel = key === profileKey;
-          btn.setAttribute('aria-selected', String(isSel));
-          btn.setAttribute('aria-expanded', String(isSel));
-
-          var drawer = document.querySelector('[data-mobile-drawer="' + key + '"]');
-          if (drawer) {
-            if (isSel) {
-              renderMobileDrawer(key);
-              drawer.classList.add('is-open');
-            } else {
-              drawer.classList.remove('is-open');
-            }
-          }
-        });
-
-        if (elCode) elCode.textContent = prof.code;
-        if (elTitle) elTitle.textContent = prof.title;
-        if (elSummary) elSummary.textContent = prof.summary;
-        if (elReinforcement) elReinforcement.textContent = prof.reinforcement;
-        if (elWhy) elWhy.textContent = prof.why;
-        if (elHow) elHow.textContent = prof.how;
-        if (elRoute) elRoute.textContent = prof.route;
-        if (elBtnLabel) elBtnLabel.textContent = prof.ctaText;
-        if (desktopPanel) desktopPanel.setAttribute('aria-labelledby', prof.tabId);
-
-        refreshTelemetryAndLinks();
-
-        if (shouldScroll) {
-          rollToProfileInfo(profileKey, mode);
-        }
-      }
-
-      profileButtons.forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
-          e.preventDefault();
-          var key = btn.getAttribute('data-profile-key');
-          selectProfile(key, true, 'panel');
+      // Eventos de clique nos botões de WhatsApp
+      document.querySelectorAll("[data-wa-action]").forEach((anchor) => {
+        anchor.addEventListener("click", () => {
+          const actionName = anchor.getAttribute("data-wa-action");
+          const specificProfile = anchor.getAttribute("data-profile") || getSelectedProfile(state).profileValue;
+          anchor.setAttribute("href", buildWhatsAppUrl(state, specificProfile, actionName));
+          state.interactions += 1;
+          saveState(state);
+          renderAll();
         });
       });
 
-      scheduleJumpButtons.forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
-          e.preventDefault();
-          var key = btn.getAttribute('data-agendar-scroll');
-          selectProfile(key, true, 'whatsapp');
-        });
-      });
-
-      document.querySelectorAll('[data-anchor-scroll], [data-scroll-target]').forEach(function (link) {
-        link.addEventListener('click', function (e) {
-          var selector = link.getAttribute('data-anchor-scroll') || link.getAttribute('data-scroll-target');
-          if (selector && selector.charAt(0) === '#') {
-            var target = document.querySelector(selector);
-            if (target) {
-              e.preventDefault();
-              jumpToElementNative(target);
-            }
+      // Presets rápidos de simulação de origem
+      document.querySelectorAll("[data-preset]").forEach((presetBtn) => {
+        presetBtn.addEventListener("click", () => {
+          const mode = presetBtn.getAttribute("data-preset");
+          if (mode === "meta_ads") {
+            state.params = {
+              utm_source: "facebook",
+              utm_medium: "cpc",
+              utm_campaign: "pv_casa_pronta_297",
+              utm_content: "carrossel_subnicho",
+              utm_adset: "pvh_empresarios_ro",
+              fbclid: "fbclid_pv_88421"
+            };
+            state.simulatedReferrer = "https://l.facebook.com/";
+          } else if (mode === "google_ads") {
+            state.params = {
+              utm_source: "google",
+              utm_medium: "cpc",
+              utm_campaign: "rondonia_sites_197_297",
+              utm_term: "site subnichado porto velho",
+              gclid: "gclid_ro_55109"
+            };
+            state.simulatedReferrer = "https://www.google.com/";
+          } else if (mode === "parceiro_pv") {
+            state.params = {
+              ref: "parceiro_porto_velho",
+              pos: "indicacao_direta",
+              utm_source: "parceiro",
+              utm_medium: "referral"
+            };
+            state.simulatedReferrer = "https://indicacao.local/pvh";
+          } else if (mode === "organico_ig") {
+            state.params = {
+              utm_source: "instagram",
+              utm_medium: "social",
+              utm_campaign: "perfil_bio_ro",
+              utm_content: "destaque_sites"
+            };
+            state.simulatedReferrer = "https://l.instagram.com/";
           }
+
+          state.interactions += 1;
+          recalculateState(state);
+          syncInputsFromState();
+          renderAll();
+          document.getElementById("status-feedback").textContent = `Cenário aplicado: ${state.channel} (${state.originSummary})`;
         });
       });
 
-      document.querySelectorAll('[data-wa-route]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var route = btn.getAttribute('data-wa-route') || 'fechamento_principal';
-          btn.setAttribute('href', buildTrackedUrl(activeProfileKey, route));
-        });
+      // Formulário manual de simulação de parâmetros
+      document.getElementById("sim-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const nextParams = {};
+        const sourceVal = document.getElementById("in-utm_source").value.trim();
+        const mediumVal = document.getElementById("in-utm_medium").value.trim();
+        const campaignVal = document.getElementById("in-utm_campaign").value.trim();
+        const contentVal = document.getElementById("in-utm_content").value.trim();
+        const termVal = document.getElementById("in-utm_term").value.trim();
+        const adsetVal = document.getElementById("in-utm_adset").value.trim();
+        const clickVal = document.getElementById("in-fbclid").value.trim();
+        const refVal = document.getElementById("in-ref").value.trim();
+
+        if (sourceVal) nextParams.utm_source = sourceVal;
+        if (mediumVal) nextParams.utm_medium = mediumVal;
+        if (campaignVal) nextParams.utm_campaign = campaignVal;
+        if (contentVal) nextParams.utm_content = contentVal;
+        if (termVal) nextParams.utm_term = termVal;
+        if (adsetVal) nextParams.utm_adset = adsetVal;
+        if (clickVal) nextParams.fbclid = clickVal;
+        if (refVal) nextParams.ref = refVal;
+
+        state.params = nextParams;
+        state.simulatedReferrer = refVal ? `https://${refVal.replace(/^https?:\/\//, "")}` : "";
+        state.interactions += 1;
+        recalculateState(state);
+        renderAll();
+        document.getElementById("status-feedback").textContent = "Parâmetros de origem atualizados.";
       });
 
-      var toneRaf = null;
-      function updateScrollTones() {
-        var sections = [].slice.call(document.querySelectorAll('[data-tone]'));
-        var totalHeight = Math.max(document.documentElement.scrollHeight, 1);
+      // Limpar parâmetros simulados
+      document.getElementById("btn-clear-params").addEventListener("click", () => {
+        state.params = {};
+        state.simulatedReferrer = "";
+        recalculateState(state);
+        syncInputsFromState();
+        renderAll();
+        document.getElementById("status-feedback").textContent = "Parâmetros limpos.";
+      });
 
-        sections.forEach(function (el, index) {
-          var rect = el.getBoundingClientRect();
-          var centerY = rect.top + window.scrollY + rect.height / 2;
-          var ratio = centerY / totalHeight;
-          var tone = Math.min(3, Math.max(0, Math.floor(ratio * 4)));
+      // Copiar JSON de origem (com fallback para document.execCommand)
+      document.getElementById("btn-copy-json").addEventListener("click", () => {
+        const payload = {
+          code: state.code,
+          channel: state.channel,
+          originSummary: state.originSummary,
+          referrerRaw: state.referrerRaw,
+          simulatedReferrer: state.simulatedReferrer,
+          landingUrl: state.landingUrl,
+          selectedProfile: getSelectedProfile(state).profileValue,
+          params: state.params,
+          interactions: state.interactions
+        };
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const feedbackEl = document.getElementById("status-feedback");
 
-          if (index === 0) tone = 0;
-          if (index === 1 || index === 2) tone = 1;
-          if (index === 3) tone = 2;
-          if (index >= 4) tone = 3;
-
-          var nextToneClass = 't' + tone;
-          if (!el.classList.contains(nextToneClass)) {
-            el.classList.remove('t0', 't1', 't2', 't3');
-            el.classList.add(nextToneClass);
+        const fallbackCopy = (text) => {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            feedbackEl.textContent = ok
+              ? "JSON de origem copiado para a área de transferência."
+              : "Não foi possível copiar automaticamente.";
+          } catch (_) {
+            feedbackEl.textContent = "Não foi possível copiar automaticamente.";
           }
-        });
-      }
+        };
 
-      updateScrollTones();
-      window.addEventListener('load', updateScrollTones, { passive: true });
-      window.addEventListener('resize', function () {
-        updateScrollTones();
-        updateSectorDetailCard(activeProfileKey);
-      }, { passive: true });
-      window.addEventListener('scroll', function () {
-        if (toneRaf) return;
-        toneRaf = window.requestAnimationFrame(function () {
-          updateScrollTones();
-          toneRaf = null;
-        });
-      }, { passive: true });
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(jsonStr).then(
+            () => {
+              feedbackEl.textContent = "JSON de origem copiado para a área de transferência.";
+            },
+            () => fallbackCopy(jsonStr)
+          );
+        } else {
+          fallbackCopy(jsonStr);
+        }
+      });
 
-      selectProfile('autonomo', false, 'panel');
-      refreshTelemetryAndLinks();
+      // Gerar nova sessão
+      document.getElementById("btn-new-session").addEventListener("click", () => {
+        state = loadState(true);
+        syncInputsFromState();
+        renderAll();
+        document.getElementById("status-feedback").textContent = `Nova sessão iniciada: ${state.code}`;
+      });
+
+      syncInputsFromState();
+      renderAll();
     })();
   </script>
 </body>
